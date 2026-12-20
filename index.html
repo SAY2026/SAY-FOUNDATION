@@ -26,7 +26,7 @@ body.lang-en .en{display:revert}
 .page.show{display:block}
 .wrap{max-width:1080px;margin:0 auto}
 ::-webkit-scrollbar{width:10px}::-webkit-scrollbar-thumb{background:#CFC6B4;border-radius:5px}
-</style>
+@media(max-width:700px){.brand-sub{display:none}}</style>
 </head>
 <body class="lang-zh">
 
@@ -36,8 +36,8 @@ body.lang-en .en{display:revert}
 <div style="position:sticky;top:0;z-index:50;background:rgba(28,26,22,.97);backdrop-filter:blur(8px);color:#F4EFE7">
   <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 30px">
     <div style="display:flex;align-items:center;gap:11px;cursor:pointer" onclick="showPage('home')">
-      <img src="images/say-logo-mark.png" alt="SAY Foundation logo" width="40" height="40" style="width:40px;height:40px;border-radius:9px;background:#F4EFE7;padding:3px;display:block">
-      <div><div style="font:600 15px 'IBM Plex Sans';letter-spacing:.3px">SAY Foundation</div><div style="font:400 8.5px 'IBM Plex Mono';color:rgba(255,255,255,.5);letter-spacing:1px">EDUCATION · ZANZIBAR · SINCE 2012</div></div>
+      <img src="images/say-logo.png" alt="SAY Foundation · AI Education" style="height:54px;width:auto;border-radius:10px;background:#F4EFE7;padding:6px 10px;display:block">
+      <div class="brand-sub" style="font:400 8.5px 'IBM Plex Mono';color:rgba(255,255,255,.5);letter-spacing:1px">EDUCATION · ZANZIBAR · SINCE 2012</div>
     </div>
     <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
       <span class="nav-link active" data-page="home" onclick="showPage('home')"><span class="zh">首页</span><span class="en">Home</span></span>
