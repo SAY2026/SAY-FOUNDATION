@@ -27,8 +27,8 @@ body.lang-en .en{display:revert}
 .wrap{max-width:1080px;margin:0 auto}
 ::-webkit-scrollbar{width:10px}::-webkit-scrollbar-thumb{background:#CFC6B4;border-radius:5px}
 @media(max-width:700px){.brand-sub{display:none}}
-/* ===== 课程资料包 Course Resource Pack: three app cards, stacked on a phone ===== */
-.cp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+/* ===== 课程资源包 Course Resource Pack: four app cards, two by two, stacked on a phone ===== */
+.cp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .cp-card{display:block;background:#fff;border:1px solid #E0D8C9;border-radius:14px;padding:22px 22px 20px;color:#1C1A16}
 .cp-card:hover{color:#1C1A16;border-color:#C3B79E}
 @media(max-width:700px){.cp-grid{grid-template-columns:1fr}}</style>
@@ -110,15 +110,16 @@ body.lang-en .en{display:revert}
     </div>
   </div>
 
-  <!-- SAY AI Lab 课程资源包(测试版) Course Resource Pack, test version:三个学习 App(汉语、数学、英语),各自一页,在 courses/ 文件夹里 -->
+  <!-- SAY AI Lab 课程资源包(测试版) Course Resource Pack, test version:四个学习 App(汉语、数学、英语、环境与健康),各自一页,在 courses/ 文件夹里 -->
   <div class="wrap" style="padding:26px 30px 30px">
     <div style="font-family:'Newsreader',serif;font-weight:600;font-size:14px;color:#95412C;text-align:center;letter-spacing:2px;text-transform:uppercase"><span class="zh">SAY AI Lab · AI 实验室</span><span class="en">SAY AI Lab</span></div>
     <div style="font-family:'Newsreader',serif;font-weight:600;font-size:30px;text-align:center;margin:6px 0 10px"><span class="zh">课程资源包</span><span class="en">Course Resource Pack</span> <span style="display:inline-block;vertical-align:middle;position:relative;top:-4px;margin-left:6px;padding:3px 11px;border-radius:999px;background:#A8761A;color:#fff;font:600 12.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.5px"><span class="zh">测试版</span><span class="en">Test version</span></span></div>
-    <div style="font:400 13.5px/1.6 'IBM Plex Sans';color:#5F594E;text-align:center;max-width:700px;margin:0 auto 26px"><span class="zh">AI 实验室做的三个学习 App：汉语、数学、英语。手机上就能用，按坦桑尼亚和桑给巴尔的教学大纲编写。这是测试版：使用中可能还要纠正不少问题，我们边用边改；学生使用之前，请老师先检查每个单元。</span><span class="en">Three learning apps from the SAY AI Lab: Chinese, mathematics and English. They open on a phone and follow the Tanzania and Zanzibar syllabuses. This is a test version: we expect to correct many things while teachers use it, and a teacher checks each unit before pupils use it.</span></div>
+    <div style="font:400 13.5px/1.6 'IBM Plex Sans';color:#5F594E;text-align:center;max-width:700px;margin:0 auto 26px"><span class="zh">AI 实验室做的四个学习 App：汉语、数学、英语、环境与健康。手机上就能用，按坦桑尼亚和桑给巴尔的教学大纲编写。这是测试版：使用中可能还要纠正不少问题，我们边用边改；学生使用之前，请老师先检查每个单元。</span><span class="en">Four learning apps from the SAY AI Lab: Chinese, mathematics, English, and Environment and Health. They open on a phone and follow the Tanzania and Zanzibar syllabuses. This is a test version: we expect to correct many things while teachers use it, and a teacher checks each unit before pupils use it.</span></div>
     <div class="cp-grid">
       <a class="cp-card" href="courses/chinese/" style="border-top:4px solid #A92B1F"><div style="font:600 17px 'IBM Plex Sans'"><span class="zh">汉语</span><span class="en">Chinese</span></div><div style="font:500 11px 'IBM Plex Mono';color:#A92B1F;margin:4px 0 10px">Safari ya Kichina · 汉语之旅</div><div style="font:400 12.5px/1.6 'IBM Plex Sans';color:#5F594E"><span class="zh">中学一至四年级的课程和考试复习；小学三至六年级选修。</span><span class="en">Form 1 to Form 4, course and exam revision; optional for Standard 3 to 6.</span></div><div style="font:600 13px 'IBM Plex Sans';color:#A92B1F;margin-top:12px"><span class="zh">打开 →</span><span class="en">Open →</span></div></a>
       <a class="cp-card" href="courses/maths/" style="border-top:4px solid #1F4F9C"><div style="font:600 17px 'IBM Plex Sans'"><span class="zh">数学</span><span class="en">Mathematics</span></div><div style="font:500 11px 'IBM Plex Mono';color:#1F4F9C;margin:4px 0 10px">Safari ya Hisabati</div><div style="font:400 12.5px/1.6 'IBM Plex Sans';color:#5F594E"><span class="zh">小学一年级到中学六年级；每次的题目都是新的。</span><span class="en">Standard 1 to Form 6; the questions are new every time.</span></div><div style="font:600 13px 'IBM Plex Sans';color:#1F4F9C;margin-top:12px"><span class="zh">打开 →</span><span class="en">Open →</span></div></a>
       <a class="cp-card" href="courses/english/" style="border-top:4px solid #74307C"><div style="font:600 17px 'IBM Plex Sans'"><span class="zh">英语</span><span class="en">English</span></div><div style="font:500 11px 'IBM Plex Mono';color:#74307C;margin:4px 0 10px">Safari ya Kiingereza</div><div style="font:400 12.5px/1.6 'IBM Plex Sans';color:#5F594E"><span class="zh">小学一年级到中学六年级：词汇、句子、语法和阅读。</span><span class="en">Standard 1 to Form 6: words, sentences, grammar and reading.</span></div><div style="font:600 13px 'IBM Plex Sans';color:#74307C;margin-top:12px"><span class="zh">打开 →</span><span class="en">Open →</span></div></a>
+      <a class="cp-card" href="courses/environment-health/" style="border-top:4px solid #226529"><div style="font:600 17px 'IBM Plex Sans'"><span class="zh">环境与健康</span><span class="en">Environment and Health</span></div><div style="font:500 11px 'IBM Plex Mono';color:#226529;margin:4px 0 10px">Safari ya Mazingira</div><div style="font:400 12.5px/1.6 'IBM Plex Sans';color:#5F594E"><span class="zh">小学一至三年级：卫生、安全的水和食物、动物、天气、文化和交通安全。</span><span class="en">Standard 1 to Standard 3: hygiene, safe water and food, animals, weather, culture and road safety.</span></div><div style="font:600 13px 'IBM Plex Sans';color:#226529;margin-top:12px"><span class="zh">打开 →</span><span class="en">Open →</span></div></a>
     </div>
     <div style="text-align:center;margin-top:18px"><a href="courses/" style="font:600 13px 'IBM Plex Sans'"><span class="zh">使用说明 →</span><span class="en">How to use the apps →</span></a></div>
   </div>
