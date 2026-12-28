@@ -26,6 +26,11 @@ h2{font-family:'Newsreader',serif;font-weight:600;font-size:23px;margin:0 0 12px
 .trial{margin:22px 0 0;padding:13px 16px;background:#F4EBD7;border-left:4px solid #A8761A;border-radius:8px;font-size:14.5px;color:#3A352C}
 .player{margin:22px 0 0}.player video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;border-radius:12px}
 .dl{margin:10px 0 0;font-size:14.5px;color:#3A352C}.dl a{font-weight:600;text-underline-offset:3px}
+video::cue{color:#FFE9A3;background:rgba(18,38,31,.88)}
+.sub{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.sub button{flex:none;max-width:100%;min-height:44px;background:#fff;color:#12261F;border:2px solid #12261F;border-radius:10px;padding:9px 14px;font:600 14.5px 'IBM Plex Sans',system-ui,sans-serif;cursor:pointer;text-align:left}
+.sub button[aria-pressed="true"]{background:#12261F;color:#F4EFE7}.sub .st{font-weight:800;letter-spacing:.03em}
+.sub .hint{flex:1 1 280px;font-size:13.5px;line-height:1.5;color:#6B6456}
 .block{padding:30px 0 6px}.block ol{padding-left:22px;margin:0}.block li{font-size:15px;color:#3A352C;margin-bottom:10px}
 .parts{list-style:none;padding:0;margin:0;border:1px solid #E0D8C9;border-radius:12px;background:#fff;overflow:hidden}
 .parts li{display:flex;gap:12px;align-items:baseline;margin:0;padding:10px 14px;border-top:1px solid #EEE7DA;font-size:15px;color:#3A352C}.parts li:first-child{border-top:0}
@@ -44,9 +49,10 @@ footer{background:#1C1A16;color:#9A9284;font-size:12px;text-align:center;padding
 <p class="lead"><span class="en">A 12-minute video lesson with a cartoon teacher. It goes with the first Form 1 lesson in the History app (What History is and why we study it). At the end, a pupil can say what History is, can find the century of a date, and can give reasons for studying History.</span><span class="zh">一节 12 分钟的视频课，由卡通老师讲。它和历史 App 里中学一年级的第一课（历史的概念与学习历史的意义）配套。学完后，学生能说出什么是历史，会算一个年份属于哪个世纪，也能说出学历史的理由。</span></p>
 </div></header>
 <main class="wrap">
-<p class="trial"><span class="en"><b>This is a test version. Please do not teach with it yet.</b> The teacher in the video is a cartoon drawn by a computer, and her voice is a computer voice. The video was made with AI help. No teacher has watched it yet. Before pupils see it, a history teacher watches it once. The timeline shows the closing of the slave market (1873) and the Revolution and the Union (1964) as dates only. The teacher decides how to speak about them in class. The Kiswahili words on the board still need to be checked by a native speaker. If you find a mistake, please tell us.</span><span class="zh"><b>这是测试版，请先不要拿来上课。</b>视频里的老师是电脑画的卡通人物，她的声音是电脑合成的。这个视频是借助 AI 做出来的，还没有老师看过。给学生看之前，请历史老师先完整看一遍。时间线上只把奴隶市场关闭（1873 年）、革命和联合（1964 年）作为年份列出来，课堂上怎么讲由老师决定。黑板上的斯瓦希里语词语还需要母语者校对。发现错误，请告诉我们。</span></p>
+<p class="trial"><span class="en"><b>This is a test version. Please do not teach with it yet.</b> The teacher in the video is a cartoon drawn by a computer, and her voice is a computer voice. The video was made with AI help. No teacher has watched it yet. Before pupils see it, a history teacher watches it once. The timeline shows the closing of the slave market (1873) and the Revolution and the Union (1964) as dates only. The teacher decides how to speak about them in class. The Kiswahili words on the board and the Kiswahili subtitles still need to be checked by a native speaker. If you find a mistake, please tell us.</span><span class="zh"><b>这是测试版，请先不要拿来上课。</b>视频里的老师是电脑画的卡通人物，她的声音是电脑合成的。这个视频是借助 AI 做出来的，还没有老师看过。给学生看之前，请历史老师先完整看一遍。时间线上只把奴隶市场关闭（1873 年）、革命和联合（1964 年）作为年份列出来，课堂上怎么讲由老师决定。黑板上的斯瓦希里语词语和斯瓦希里语字幕还需要母语者校对。发现错误，请告诉我们。</span></p>
 
-<div class="player"><video id="v" controls playsinline preload="metadata" poster="poster.jpg" width="1280" height="720"><source src="form1-history-lesson1-720p.mp4" type="video/mp4"><span class="en">Your browser cannot play this video here. Use the download link.</span><span class="zh">这个浏览器不能直接播放，请用下面的下载链接。</span></video></div>
+<div class="player"><video id="v" controls playsinline preload="metadata" poster="poster.jpg" width="1280" height="720"><source src="form1-history-lesson1-720p.mp4" type="video/mp4"><track id="swt" kind="subtitles" srclang="sw" label="Kiswahili (rasimu · draft)" src="form1-history-lesson1-kiswahili-draft.vtt"><span class="en">Your browser cannot play this video here. Use the download link.</span><span class="zh">这个浏览器不能直接播放，请用下面的下载链接。</span></video></div>
+<div class="sub"><button type="button" id="swb" aria-pressed="false"><span class="en">Kiswahili subtitles (draft): <span class="st" data-on="ON" data-off="OFF">OFF</span></span><span class="zh">斯瓦希里语字幕（草稿）：<span class="st" data-on="开" data-off="关">关</span></span></button><span class="hint"><span class="en"><span lang="sw">Manukuu ya Kiswahili (rasimu).</span> A computer wrote these subtitles, and no native speaker has read them yet. If a line is wrong, please tell us. They show on this page only, not in the downloaded video.</span><span class="zh"><span lang="sw">Manukuu ya Kiswahili (rasimu).</span> 这些字幕是电脑写的，还没有母语者看过。发现哪一句不对，请告诉我们。字幕只在这个页面上显示，下载的视频里没有。</span></span></div>
 <p class="dl"><span class="en">12 minutes · English, with the words on the screen · <a href="form1-history-lesson1-720p.mp4" download>Download the video (27 MB)</a> to play it without internet.</span><span class="zh">12 分钟 · 英语讲解，屏幕上有字幕 · <a href="form1-history-lesson1-720p.mp4" download>下载视频（27 MB）</a>，没有网络时也能播放。</span></p>
 
 <section class="block"><h2><span class="en">How to use it in class</span><span class="zh">课堂上怎么用</span></h2>
@@ -75,12 +81,19 @@ footer{background:#1C1A16;color:#9A9284;font-size:12px;text-align:center;padding
 <p><span class="en"><b>Your turn:</b> 1107 is in the 12th century, 1873 in the 19th, 1964 in the 20th. <b>Quiz:</b> 1 B, 2 B, 3 C.</span><span class="zh"><b>练习：</b>1107 年是 12 世纪，1873 年是 19 世纪，1964 年是 20 世纪。<b>小测：</b>1 B，2 B，3 C。</span></p>
 <p><span class="en"><b>Homework:</b> 1. The study of past human activities, based on evidence. 2. 1840: 19th century; 1905: 20th century. 3. Any two reasons, for example who we are, learning from the past, careful thinking, protecting heritage. 4. The pupil’s own answer.</span><span class="zh"><b>作业：</b>1. 根据证据，研究人类过去活动的学科。2. 1840 年是 19 世纪，1905 年是 20 世纪。3. 任意两个理由，如认识自己、向过去学习、认真思考、保护遗产。4. 学生自己的回答。</span></p>
 </details>
-<p class="small"><span class="en">Picture, lesson and voice: SAY AI Lab, made with AI tools. First version, 27 December 2026.</span><span class="zh">画面、课程和声音：SAY AI Lab，借助 AI 工具制作。第一版，2026 年 12 月 27 日。</span></p>
+<p class="small"><span class="en">Picture, lesson and voice: SAY AI Lab, made with AI tools. First version, 27 December 2026. Kiswahili subtitles (draft) added on 28 December 2026.</span><span class="zh">画面、课程和声音：SAY AI Lab，借助 AI 工具制作。第一版，2026 年 12 月 27 日。斯瓦希里语字幕（草稿）于 2026 年 12 月 28 日加上。</span></p>
 </section>
 </main>
 <footer><span class="en">SAY Foundation · Registered in Zanzibar, Tanzania · Reg. no. Z0000127382 · volunteer@say.ngo</span><span class="zh">SAY 基金会 · 注册地：坦桑尼亚桑给巴尔 · 注册号 Z0000127382 · volunteer@say.ngo</span><br>© 2026 Li Xianyi &amp; SAY Foundation · Haki zote zimehifadhiwa · All rights reserved</footer>
 <script>function sl(){document.documentElement.lang=document.body.classList.contains('lang-zh')?'zh-CN':'en'}
 function tg(){document.body.classList.toggle('lang-zh');sl();try{localStorage.setItem('say_lang',document.body.classList.contains('lang-zh')?'zh':'en')}catch(e){}}
 try{if(localStorage.getItem('say_lang')==='zh'){document.body.classList.add('lang-zh');sl()}}catch(e){}
-(function(){var v=document.getElementById('v');document.querySelectorAll('.parts button').forEach(function(b){b.addEventListener('click',function(){try{v.currentTime=+b.getAttribute('data-t');var p=v.play();if(p&&p.catch)p.catch(function(){})}catch(e){}v.scrollIntoView({behavior:'smooth',block:'center'})})})})();</script>
+(function(){var v=document.getElementById('v');document.querySelectorAll('.parts button').forEach(function(b){b.addEventListener('click',function(){try{v.currentTime=+b.getAttribute('data-t');var p=v.play();if(p&&p.catch)p.catch(function(){})}catch(e){}v.scrollIntoView({behavior:'smooth',block:'center'})})})})();
+(function(){var v=document.getElementById('v'),b=document.getElementById('swb');if(!v||!b||!v.textTracks)return;
+function T(){var t=v.textTracks;for(var i=0;i<t.length;i++)if(t[i].language==='sw')return t[i];return null}
+function show(on){b.setAttribute('aria-pressed',on?'true':'false');b.querySelectorAll('.st').forEach(function(s){s.textContent=s.getAttribute(on?'data-on':'data-off')})}
+function set(on){var t=T();if(t)t.mode=on?'showing':'hidden';show(on);try{localStorage.setItem('say_sw_sub',on?'1':'0')}catch(e){}}
+b.addEventListener('click',function(){set(b.getAttribute('aria-pressed')!=='true')});
+var on=false;try{on=localStorage.getItem('say_sw_sub')==='1'}catch(e){}set(on);
+if(v.textTracks.addEventListener)v.textTracks.addEventListener('change',function(){var t=T();if(t)show(t.mode==='showing')});})();</script>
 </body></html>
