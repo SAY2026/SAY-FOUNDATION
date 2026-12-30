@@ -17,7 +17,7 @@ const SAY_ENV = (() => {
 (function (localStorage, window, SpeechSynthesisUtterance) {
 const LES = globalThis.LESSON;
 const APP = 'zh', CFG = {"ver": {"v": "3.1", "d": ["28 Dec 2026", "28 Desemba 2026", "2026年12月28日"], "cr": "© 2026 Li Xianyi & SAY Foundation · Haki zote zimehifadhiwa · All rights reserved"}, "id": "zh", "title": "Chinese", "name": ["Chinese", "Kichina", "汉语"], "icon": "", "classes": ["F1"], "intro": ["", "", ""], "sky": ["#fff", "#fff", "#fff", "#fff", "#fff", "#fff"], "speak": "", "note": null, "sources": [], "ready": [], "about": []}; CFG.med = () => 'sw';
-const DATA = { zh: [LES.unit], en: [], tests: [], gen: [], gen_x: {}, wr: [] }, ZHT_ = {}, MU = LES.m ? [{ ...LES.unit, src: '', tips: [], g: [] }] : [], M = LES.m ? { seed() {}, WORDS: LES.words, cm: n => { const [i, d] = String(Math.abs(n)).split('.'); return (n < 0 ? '−' : '') + i.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (d ? '.' + d : ''); } } : { cm: String, seed() {} }, ART = {};
+const DATA = { zh: [LES.unit], en: [], tests: [], gen: [], gen_x: {}, wr: [] }, ZHT_ = {}, MU = LES.m && !LES.g ? [{ ...LES.unit, src: '', tips: [], g: [] }] : [], M = LES.m ? { seed() {}, WORDS: LES.words, cm: n => { const [i, d] = String(Math.abs(n)).split('.'); return (n < 0 ? '−' : '') + i.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (d ? '.' + d : ''); } } : { cm: String, seed() {} }, ART = {};
 // ==================== the app's engine, as it is in learning-apps/src ====================
 // Chinese for the fixed lines of the app (looked up by the English line).
 const ZHT = {
@@ -661,7 +661,7 @@ const PRACTICE = Object.fromEntries(Object.entries(LES.pr).map(([k, L]) => [k, (
   if (x.k === 's') return patItem(UNIT, x.i, 0) || zItem(UNIT, UNIT.w[0], 'mean');
   if (x.k === 'd') return talkItem(UNIT, x.i, x.j);
   if (x.k === 'v') return fromV(UNIT, x.i);
-  if (x.k === 'p') return fromQ(UNIT, UNIT.p[x.i], 'p' + x.i, null, 'zh');
+  if (x.k === 'p') { const r = fromQ(UNIT, UNIT.p[x.i], 'p' + x.i, null, 'zh'), al = UNIT.p[x.i].al; if (al && r.t === 'order') r.ans = [...r.ans, ...al]; return r; }
   if (x.k === 't') return { t: 'trace', head: 'k_trace', c: x.c, cls: UNIT.c, w: UNIT.w[x.w], n: x.n, say: { x: UNIT.w[x.w].h, l: 'zh' }, key: `h|${UNIT.id}|${x.c}` };
   return own_(x, i); })]));
 
@@ -670,7 +670,7 @@ const PRACTICE = Object.fromEntries(Object.entries(LES.pr).map(([k, L]) => [k, (
 // It runs in the same function as the app's engine (src/app.js), after it.
 const SET_ = /\/u\d\d(-l\d)?\/(index\.html)?$/.test(location.pathname);
 const ML = !!LES.m, MT = LES.e ? 0 : 1, ZL = !!LES.z, HAN = s => ZL ? s.replace(/[\u4e00-\u9fff，。！？、：；“”]+/g, '<span class="han" lang="zh-CN">$&</span>') : s;
-S.ui.lang = 'sw'; S.ui.n = 2; S.ui.py = true; newPerson('Darasa'); modes();
+S.ui.lang = 'sw'; S.ui.n = 2; S.ui.py = true; newPerson('Darasa'); me().cls[APP] = CFG.classes[0]; modes();
 const v = $('#v'), seg = (e, s, z) => X3([e, s, z]), EN = s => ML ? s : ZL ? HAN(esc(s)) : esc(s).replace(/&lt;(.*?)&gt;/g, '<span class="w">$1</span>');
 const ICO = { play: '<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>', pause: '<svg viewBox="0 0 24 24"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>', back: '<svg viewBox="0 0 24 24"><path d="M12 5V1L6 6l6 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg>', full: '<svg viewBox="0 0 24 24"><path d="M4 9V4h5v2H6v3zM15 4h5v5h-2V6h-3zM4 15h2v3h3v2H4zM18 15h2v5h-5v-2h3z"/></svg>' };
 const PEN = '<svg viewBox="0 0 24 24"><path d="M3 21l1.2-5L16 4.2a2 2 0 0 1 2.8 0l1 1a2 2 0 0 1 0 2.8L8 19.8z"/></svg>', STAR = '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.4 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg>';
@@ -685,7 +685,7 @@ $('#hd .tt').innerHTML = `<h1>${ZL ? `<span class="han" lang="zh-CN">${esc(LES.t
 $('#ft').innerHTML = `<b class="ts">JARIBIO · Somo bado halijakaguliwa. Mwalimu akague kwanza. / TEST · Lesson not checked yet. A teacher must check first.</b> <span class="cr">© 2026 Li Xianyi &amp; SAY Foundation · Haki zote zimehifadhiwa · All rights reserved</span>`;
 const ABOUT_ = ML ? seg('SAY AI Lab, test version. No teacher has checked this lesson yet. The teacher, pictures and voices are made by computer. No internet is needed; no answers are kept.', 'SAY AI Lab, toleo la majaribio. Mwalimu bado hajakagua somo hili. Mwalimu, picha na sauti vimetengenezwa na kompyuta. Intaneti haihitajiki; majibu hayahifadhiwi.', 'SAY AI Lab 测试版，这节课还没有老师检查过。老师、图画和声音由电脑制作。不用上网，也不保存答案。') : ZL ? seg('SAY AI Lab, test version. No teacher has checked the Kiswahili and the Chinese voices yet. The teacher, pictures and voices are made by computer. No internet is needed; no answers are kept.', 'SAY AI Lab, toleo la majaribio. Mwalimu bado hajakagua Kiswahili na sauti za Kichina. Mwalimu, picha na sauti vimetengenezwa na kompyuta. Intaneti haihitajiki; majibu hayahifadhiwi.', 'SAY AI Lab 测试版。斯瓦希里语和汉语的声音还没有老师检查过。老师、图画和声音由电脑制作。不用上网，也不保存答案。') : seg('SAY AI Lab, test version. No native speaker has read the Kiswahili yet. The teacher, pictures and voices are made by computer. No internet is needed; no answers are kept.', 'SAY AI Lab, toleo la majaribio. Mzungumzaji wa Kiswahili bado hajakagua lugha. Mwalimu, picha na sauti vimetengenezwa na kompyuta. Intaneti haihitajiki; majibu hayahifadhiwi.', 'SAY AI Lab 测试版。斯瓦希里语还没有母语者读过。老师、图画和声音由电脑制作。不用上网，也不保存答案。');
 if (SET_) $('#hd .tt').insertAdjacentHTML('beforeend', ` · <a class="ln_" href="../START.html">${one(seg('All lessons', 'Masomo yote', '全部课程'))}</a>`);
-if (/\/courses\//.test(location.pathname)) $('#ft').insertAdjacentHTML('beforeend', `<span class="cr"><a href="../../index.html">${one(seg('All subjects', 'Masomo yote', '所有科目'))}</a> · <a href="../../${ML ? 'maths' : ZL ? 'chinese' : 'english'}/index.html">${one(ML ? seg('The whole maths app', 'App nzima ya hisabati', '完整的数学应用') : ZL ? seg('The whole Chinese app', 'App nzima ya Kichina', '完整的汉语应用') : seg('The whole English app', 'App nzima ya Kiingereza', '完整的英语应用'))}</a></span>`);
+if (!LES.g && /\/courses\//.test(location.pathname)) $('#ft').insertAdjacentHTML('beforeend', `<span class="cr"><a href="../../index.html">${one(seg('All subjects', 'Masomo yote', '所有科目'))}</a> · <a href="../../${ML ? 'maths' : ZL ? 'chinese' : 'english'}/index.html">${one(ML ? seg('The whole maths app', 'App nzima ya hisabati', '完整的数学应用') : ZL ? seg('The whole Chinese app', 'App nzima ya Kichina', '完整的汉语应用') : seg('The whole English app', 'App nzima ya Kiingereza', '完整的英语应用'))}</a></span>`);
 $('#pt').innerHTML = PARTS.map((p, i) => `<button data-part="${i}" class="${p.p ? 'p' : ''}"><span class="k">${p.p ? PEN : p.k}</span>${X3(p.n)}</button>`).join('') + `<p class="ab">${ABOUT_}</p>`;
 $('#bar').innerHTML = '<div class="r"><i></i></div>' + LES.chap.slice(1).map(c => `<u style="left:${c.t / LES.dur * 100}%"></u>`).join('') + STOPS.filter(s => LES.stops[s.id]).map(s => `<b data-s="${s.id}" style="left:${s.t / LES.dur * 100}%">${s.id === 'quiz' ? STAR : PEN}</b>`).join('');
 $('#bk10').innerHTML = ICO.back + '10'; $('#ag').innerHTML = one(seg('This part again', 'Sehemu hii tena', '重看这部分')); $('#fs').innerHTML = ICO.full;
