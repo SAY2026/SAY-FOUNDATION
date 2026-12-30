@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Workbook: Python for Teachers in Zanzibar</title><link rel="stylesheet" href="style.css"></head><body><main><p><a href="index.html">Back to the workshop page</a></p><h1>Workbook</h1><p class="lead">Python for Teachers in Zanzibar. Six short lessons, for two teachers at one laptop.</p><div class="box">In every lesson: read the program aloud, guess what it will do, run it, then change it. An error message is help, not a failure.</div>
+<h2>Lesson 1: print, input and variables</h2><p>A variable is a name for a value, like a label on a box. <code>input()</code> asks the person a question and keeps the answer. <code>print()</code> shows text on the screen.</p><pre># Lesson 1: print, input and variables
+name = input(&quot;Jina lako nani? (What is your name?) &quot;)
+subject = input(&quot;Unafundisha somo gani? (What subject do you teach?) &quot;)
+print(&quot;Karibu, Mwalimu&quot;, name + &quot;!&quot;)
+print(&quot;Your subject is&quot;, subject + &quot;.&quot;)
+</pre><h3>Your turn</h3><ol><li>Run the program with your own name and subject.</li><li>Add a third question: which class do you teach? Print the answer in a full sentence.</li><li>Remove one quotation mark on purpose. Run it, read the error message, and repair it.</li></ol>
+<h2>Lesson 2: numbers, lists and loops</h2><p><code>input()</code> always gives text, so <code>float()</code> turns it into a number. A list keeps many values in order. A loop repeats the same lines, so you write them only once.</p><pre># Lesson 2: numbers, lists and loops
+marks = []
+for i in range(5):
+    mark = float(input(&quot;Mark &quot; + str(i + 1) + &quot;: &quot;))
+    marks.append(mark)
+
+average = sum(marks) / len(marks)
+print(&quot;Average:&quot;, round(average, 1))
+print(&quot;Highest:&quot;, max(marks))
+print(&quot;Lowest:&quot;, min(marks))
+</pre><h3>Your turn</h3><ol><li>Change the program so it asks for 8 marks.</li><li>Print how many marks you typed. Hint: <code>len(marks)</code>.</li><li>With your partner: work out the average by hand for three marks, then check the program.</li></ol>
+<h2>Lesson 3: if, elif and else</h2><p>The program chooses one path. It checks from the top and stops at the first true line. The spaces at the start of a line tell Python what belongs together.</p><pre># Lesson 3: if, elif and else
+mark = float(input(&quot;Pupil&#x27;s mark (0-100): &quot;))
+
+if mark &lt; 0 or mark &gt; 100:
+    print(&quot;Please type a number from 0 to 100.&quot;)
+elif mark &gt;= 50:
+    print(&quot;Vizuri! (Good!) Go to the next lesson.&quot;)
+else:
+    print(&quot;Jaribu tena. (Try again.) Do the revision exercise.&quot;)
+</pre><h3>Your turn</h3><ol><li>Add one more level: 80 or more prints "Very good". Where must the new line go?</li><li>What happens if you type a word and not a number? Read the message together.</li><li>Write a program that asks one true or false question from your own subject.</li></ol>
+<h2>Lesson 4: dictionaries and functions</h2><p>A dictionary keeps pairs, such as a word and its meaning. A function is a small job with a name. You write it once and call it many times.</p><pre># Lesson 4: dictionaries and functions - a small vocabulary quiz
+words = {&quot;water&quot;: &quot;maji&quot;, &quot;tree&quot;: &quot;mti&quot;, &quot;sun&quot;: &quot;jua&quot;, &quot;fish&quot;: &quot;samaki&quot;, &quot;book&quot;: &quot;kitabu&quot;}
+
+
+def ask(english, kiswahili):
+    answer = input(english + &quot; = ? &quot;).strip().lower()
+    if answer == kiswahili:
+        print(&quot;Sahihi! (Correct!)&quot;)
+        return 1
+    print(&quot;The answer is:&quot;, kiswahili)
+    return 0
+
+
+score = 0
+for english, kiswahili in words.items():
+    score = score + ask(english, kiswahili)
+print(&quot;Score:&quot;, score, &quot;out of&quot;, len(words))
+</pre><h3>Your turn</h3><ol><li>Replace the five words with five words from your own subject.</li><li>Give two points for a correct answer. Which line do you change?</li><li>Find <code>.strip().lower()</code>. Type an answer in capital letters. What do these two do?</li></ol>
+<h2>Lesson 5: a quiz that reads a file</h2><p>Now the questions are in a table called <code>words.csv</code>. To make a new quiz, a teacher changes only the table, not the code. The program needs no internet.</p><pre># Lesson 5: files - the same quiz, but the teacher changes only the word list
+# Keep words.csv in the same folder as this program.
+import csv
+import random
+
+with open(&quot;words.csv&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as file:
+    rows = list(csv.DictReader(file))
+
+random.shuffle(rows)
+score = 0
+for row in rows:
+    answer = input(row[&quot;question&quot;] + &quot; = ? &quot;).strip().lower()
+    if answer == row[&quot;answer&quot;].strip().lower():
+        print(&quot;Sahihi! (Correct!)&quot;)
+        score = score + 1
+    else:
+        print(&quot;The answer is:&quot;, row[&quot;answer&quot;])
+print(&quot;Score:&quot;, score, &quot;out of&quot;, len(rows))
+</pre><h3>Your turn</h3><ol><li>Open <code>words.csv</code> and add three lines.</li><li>Put in the five questions you wrote last night. Run your quiz.</li><li>Ask your partner to take your quiz. Is every question clear? Correct what is not.</li></ol>
+<h2>Lesson 6: class marks</h2><p>The program reads a table of marks and shows, for each topic, the average and who needs help. The marks here are invented. In your school, use numbers such as P01, never names.</p><pre># Lesson 6: use real class data - who needs help with which topic?
+# Use numbers or codes, never pupils&#x27; names.
+import csv
+
+with open(&quot;marks.csv&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as file:
+    rows = list(csv.DictReader(file))
+
+topics = [column for column in rows[0] if column != &quot;pupil&quot;]
+for topic in topics:
+    marks = [float(row[topic]) for row in rows]
+    average = sum(marks) / len(marks)
+    need_help = [row[&quot;pupil&quot;] for row in rows if float(row[topic]) &lt; 50]
+    print(topic, &quot;- average:&quot;, round(average, 1), &quot;- need help:&quot;, &quot;, &quot;.join(need_help) or &quot;nobody&quot;)
+</pre><h3>Your turn</h3><ol><li>Which topic should this class revise first? Say why.</li><li>Change the pass mark from 50 to 60. What changes?</li><li>Add a new topic column and one more pupil to <code>marks.csv</code>. Does the program still work?</li></ol>
+<h2>Your own quiz</h2><p>By the end of Day 2 you have a quiz for one of your own lessons. Before you use it in class, check three things.</p><ol><li>Every answer is correct. Ask another teacher of your subject to look.</li><li>The questions fit the class and the syllabus.</li><li>There are no pupils' names in any file.</li></ol><footer>What you make in the workshop is yours.<br>© 2026 Li Xianyi &amp; SAY Foundation · Haki zote zimehifadhiwa · All rights reserved</footer></main></body></html>
