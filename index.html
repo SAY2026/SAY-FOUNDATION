@@ -1,305 +1,222 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SAY Foundation · 桑给巴尔教育公益基金会</title>
+<title>SAY Foundation · Zanzibar</title>
+<meta name="description" content="SAY Foundation is a nonprofit education organisation registered in Zanzibar, Tanzania. Lessons for teachers, research and essays.">
+<meta property="og:title" content="SAY Foundation · Zanzibar">
+<meta property="og:description" content="SAY Foundation is a nonprofit education organisation registered in Zanzibar, Tanzania. Lessons for teachers, research and essays.">
+<meta property="og:image" content="https://say.ngo/images/hero.jpg">
+<link rel="icon" href="images/say-logo-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#F4EFE7;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#1C1A16;-webkit-font-smoothing:antialiased}
-em.nr{font-family:'Newsreader',serif;font-style:italic;font-weight:500}
-a{color:#1E5B4F;text-decoration:none}a:hover{color:#95412C}
-/* ===== 双语显示控制:body 默认显示中文,加 .lang-en 类后显示英文 ===== */
-.en{display:none}
-body.lang-en .zh{display:none}
-body.lang-en .en{display:revert}
-/* ===== 图片占位框:未放图片时显示斜纹背景与说明文字;放入图片后自动覆盖 ===== */
-.imgslot{position:relative;overflow:hidden;background:repeating-linear-gradient(135deg,#EAE3D5 0 10px,#E4DDCE 10px 20px);border:1.5px dashed #C3B79E;border-radius:14px;display:flex;align-items:center;justify-content:center}
-.imgslot img,.imgslot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.imgslot .lab{position:relative;z-index:0;color:#9E927B;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:1px;text-align:center;padding:10px}
-.nav-link{font:500 12.5px 'IBM Plex Sans';padding:7px 11px;border-radius:8px;cursor:pointer;color:#CFC7B7}
-.nav-link.active{background:#8FBFAF;color:#12261F}
-.page{display:none}
-.page.show{display:block}
-.wrap{max-width:1080px;margin:0 auto}
-::-webkit-scrollbar{width:10px}::-webkit-scrollbar-thumb{background:#CFC6B4;border-radius:5px}
-@media(max-width:700px){.brand-sub{display:none}}
-/* ===== 课程资源包 Course Resource Pack: four app cards, two by two, stacked on a phone ===== */
-.cp-row{max-width:860px;margin:0 auto 14px}.cp-h{font:600 13px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.5px;margin:0 0 8px}
-.cp-links{display:flex;flex-wrap:wrap;gap:8px}
-.cp-link{display:inline-flex;align-items:center;min-height:38px;padding:6px 13px;background:#fff;border:1px solid #E0D8C9;border-left:4px solid var(--c);border-radius:9px;font:500 13.5px 'IBM Plex Sans',system-ui,sans-serif;color:#1C1A16}
-.cp-link:hover{color:#1C1A16;border-color:#C3B79E;border-left-color:var(--c)}</style>
+:root{color-scheme:light;--ink:#1C1A16;--deep:#12261F;--cream:#F4EFE7;--mint:#8FBFAF;--green:#1E5B4F;--rust:#95412C;--line:#E0D8C9;--soft:#5F594E}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.65 'IBM Plex Sans',system-ui,'PingFang SC','Microsoft YaHei',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:'Newsreader',Georgia,'Songti SC',serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px);letter-spacing:-.5px}h2{font-size:clamp(26px,3.4vw,34px)}h3{font-size:21px}
+p{margin:0}a{color:var(--green)}img,video{display:block;width:100%;height:auto}
+.zh,.sw,body.lang-zh .en,body.lang-sw .no{display:none}body.lang-zh .zh,body.lang-sw .sw{display:inline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:3px solid #E0B04A;outline-offset:2px}
+header{background:var(--ink);color:var(--cream)}
+header .wrap{display:flex;align-items:center;gap:10px 20px;padding-block:12px;flex-wrap:wrap}
+header img{width:auto;height:54px;border-radius:10px;background:var(--cream);padding:6px 10px}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1;justify-content:flex-end;scrollbar-width:none}
+nav a{flex:none;color:#D9D2C3;text-decoration:none;font-size:14.5px;font-weight:500;padding:10px 11px;border-radius:8px;min-height:44px;display:flex;align-items:center}
+nav a:hover{color:#fff}nav a.on{background:var(--mint);color:var(--deep)}
+#lang-old{font:600 14px 'IBM Plex Sans',sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:none;color:var(--mint);cursor:pointer}
+.hero{background:var(--deep);color:var(--cream)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:44px;align-items:center;padding-block:60px}
+.hero p{color:#D5CDBD;margin:20px 0 28px;font-size:17px}
+.hero img{border-radius:14px;aspect-ratio:4/3;object-fit:cover}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:9px;font-weight:600;font-size:15px;text-decoration:none;background:var(--mint);color:var(--deep);margin:0 10px 10px 0}
+.btn.line{background:none;color:var(--cream);border:1px solid rgba(255,255,255,.35)}.btn.dark{background:var(--green);color:#fff}
+.nums{background:var(--ink);color:var(--cream)}
+.nums .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-block:28px}
+.nums b{display:block;font:600 36px/1.1 'Newsreader',Georgia,serif;color:var(--mint)}.nums span{font-size:14.5px;color:#BDB5A6;line-height:1.45}
+.nums b+span{display:block;margin-top:6px}.nums span span{font-size:inherit}
+section{padding:60px 0 0}.lead{color:var(--soft);max-width:68ch;margin-top:12px}
+.intro{font:400 clamp(19px,2.2vw,23px)/1.55 'Newsreader',Georgia,'Songti SC',serif;max-width:46em}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:24px}
+.card,.tile{background:#fff;border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;display:block}
+.card{padding:22px 24px}.card small{color:var(--c);font-weight:600;font-size:14px}.card b{display:block;font:600 22px/1.25 'Newsreader',Georgia,'Songti SC',serif;margin:6px 0 8px}.card p{color:var(--soft);font-size:15px}
+.card:hover,.tile:hover{border-color:var(--c);box-shadow:0 2px 0 var(--c)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.tile{padding:16px 18px;min-height:78px}.tile b{display:block;color:var(--c);font-size:17px;line-height:1.3}.tile small{display:block;color:var(--soft);font-size:14px;margin-top:3px;line-height:1.4}
+.test{background:#F4E7C9;border-radius:10px;padding:12px 16px;margin-top:18px;font-size:15px;max-width:none}
+.tag{display:inline-block;font:600 13px/1 'IBM Plex Sans',sans-serif;background:#8A5F12;color:#fff;border-radius:99px;padding:6px 12px;vertical-align:middle;margin-left:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}.two img,.two video{border-radius:14px}
+.two p+p{margin-top:12px}figure{margin:0}figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.band{background:#E1ECE6;border-radius:16px;padding:32px 34px;margin-top:60px;display:flex;gap:20px;justify-content:space-between;align-items:center;flex-wrap:wrap}.band p{color:#37594E;margin-top:6px}.band .btn{margin:0}
+.page{display:none}.page.show{display:block}.page>.wrap.n{max-width:860px;padding-top:52px}
+.years{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:14px}.years li{display:grid;grid-template-columns:64px 1fr;gap:16px}.years b{color:var(--rust);font-size:17px}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 26px;margin-top:18px}.box h3{margin-bottom:10px}.box ul{margin:0;padding-left:20px}.box li{margin-bottom:7px}
+blockquote{margin:30px 0 0;font:italic 400 21px/1.55 'Newsreader',Georgia,'Songti SC',serif;color:#2F4F45}
+footer{background:var(--ink);color:#BDB5A6;margin-top:70px;font-size:14.5px}footer .wrap{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:30px;padding-block:40px 26px}footer a{color:#D9D2C3;text-decoration:none;display:block;padding:5px 0}footer a:hover{text-decoration:underline}footer img{width:auto;height:54px;border-radius:10px;background:var(--cream);padding:6px 10px;margin-bottom:12px}footer b{color:var(--cream)}.end{border-top:1px solid rgba(255,255,255,.12);padding:16px 24px;text-align:center}
+@media(max-width:1060px){nav{order:3;flex:1 0 100%;justify-content:flex-start}#lang{margin-left:auto}}
+@media(max-width:760px){#fgrid{grid-template-columns:1fr!important}.hero .wrap{grid-template-columns:1fr;gap:26px;padding-block:36px}.nums .wrap{grid-template-columns:1fr 1fr}.cards,.two{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}footer .wrap{grid-template-columns:1fr}section{padding-top:46px}.wrap{padding-inline:18px}.band{padding:24px 22px}}
+@media(max-width:380px){.tiles{grid-template-columns:1fr}}
+
+header .wrap{padding-block:10px}header img{height:48px}
+header .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center}nav{justify-content:flex-end}.langs{justify-self:end}
+.langs{display:flex;flex:none;border:1px solid rgba(255,255,255,.35);border-radius:9px;overflow:hidden}
+.langs button{flex:none;width:max-content;font:600 14px 'IBM Plex Sans',sans-serif;min-height:44px;padding:0 13px;border:0;background:none;color:#D9D2C3;cursor:pointer}.langs button[aria-pressed=true]{background:var(--mint);color:var(--deep)}
+.start .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 48px;align-items:center;padding-block:44px 48px}
+.start p{margin:14px 0 26px}.start h1{font-size:clamp(30px,4.2vw,46px)}.start img{border-radius:14px;aspect-ratio:4/3;object-fit:cover}
+.choose{display:grid;gap:14px}
+.big{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:92px;padding:18px 24px;border-radius:14px;text-decoration:none;border:2px solid var(--mint);color:var(--cream)}
+.big b{display:block;font-size:23px;line-height:1.25}.big small{display:block;font-size:15px;margin-top:4px;opacity:.85}.big i{font:400 30px/1 'IBM Plex Sans',sans-serif}
+.big.one{background:var(--mint);color:var(--deep)}.big:hover{border-color:#fff}
+.subs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.sub{background:var(--c);color:#fff;border-radius:14px;padding:18px 20px;text-decoration:none;min-height:96px;display:block}.sub b{display:block;font-size:21px;line-height:1.25}.sub small{display:block;font-size:14.5px;margin-top:5px;color:#fff}.sub:hover{box-shadow:0 0 0 3px #E0B04A}
+.other{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap;margin-top:16px;padding:14px 20px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);text-decoration:none}.other b{color:#74307C}.other:hover{border-color:#74307C}
+.top2{background:var(--deep);color:var(--cream)}.top2 .wrap{padding-block:24px 26px}.top2 h1{font-size:clamp(28px,3.6vw,38px)}.top2 p{color:#D5CDBD;margin-top:8px}
+.list{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.subj{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;scroll-margin-top:16px}.subj h2{background:var(--c);color:#fff;font:600 20px/1.3 'IBM Plex Sans',system-ui,'PingFang SC',sans-serif;padding:12px 18px}.subj h2 small{font-size:14px;font-weight:500;margin-left:8px}
+.subj div{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px}
+.subj a{display:block;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:60px;text-decoration:none;color:var(--ink)}.subj a b{display:block;font-size:16px;line-height:1.3}.subj a small{color:var(--c);font-weight:600;font-size:14px}.subj a:hover{border-color:var(--c);box-shadow:0 0 0 1px var(--c)}
+.subj a:last-child:nth-child(odd){grid-column:span 2}
+.subj.hit{box-shadow:0 0 0 4px #E0B04A}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.apps a{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;text-decoration:none;color:var(--ink);min-height:62px}.apps b{display:block;color:var(--c);font-size:16px;line-height:1.3}.apps small{display:block;color:var(--soft);font-size:14px;line-height:1.4}.apps em{display:block;font-style:normal;font-size:13.5px;line-height:1.4;color:#7A4B08;margin-top:4px}.apps a:hover{border-color:var(--c)}
+.grp{padding-top:30px}.grp h2{font-size:24px}.grp h2 small{font:500 14.5px 'IBM Plex Sans',sans-serif;color:var(--soft);margin-left:8px}
+.how{padding-left:22px;margin:16px 0 0;max-width:76ch}.how li{margin-bottom:10px}
+@media(max-width:900px){.list,.apps{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){header .wrap{grid-template-columns:auto minmax(0,1fr)}header nav{grid-column:1/3;grid-row:2;justify-content:flex-start}}
+@media(max-width:760px){.start .wrap{grid-template-columns:1fr;padding-block:24px 30px}.start p{margin:10px 0 18px;font-size:16px}.start img{display:none}.big{min-height:80px;padding:14px 18px}.big b{font-size:20px}.subs{grid-template-columns:1fr 1fr;gap:10px}.sub{padding:14px;min-height:88px}.sub b{font-size:18px}.list{grid-template-columns:1fr}nav a{padding-inline:9px}header .wrap{gap:6px 12px}header img{height:42px}.langs{margin-left:auto}.langs button{padding:0 9px;font-size:13.5px}}
+@media(max-width:420px){.apps a{padding:10px}}
+</style>
 </head>
-<body class="lang-zh">
+<body>
+<header><div class="wrap">
+<a href="./" aria-label="SAY Foundation"><img src="images/say-logo.png" alt="SAY Foundation, AI Education"></a>
+<nav aria-label="Menu"><a data-n="home" href="./" class="on"><span class="en no" lang="en">Home</span><span class="zh" lang="zh">首页</span><span class="sw" lang="sw">Mwanzo</span></a><a data-n="lessons" href="classes/"><span class="en no" lang="en">Lessons</span><span class="zh" lang="zh">课程</span><span class="sw" lang="sw">Masomo</span></a><a data-n="research" href="#work"><span class="en no" lang="en">Research</span><span class="zh" lang="zh">研究与文章</span><span class="sw" lang="sw">Utafiti</span></a><a data-n="about" href="#about"><span class="en no" lang="en">About SAY</span><span class="zh" lang="zh">了解 SAY</span><span class="sw" lang="sw">Kuhusu SAY</span></a></nav>
+<div class="langs" role="group" aria-label="Lugha, Language, 语言"><button type="button" data-l="sw">Kiswahili</button><button type="button" data-l="en">English</button><button type="button" data-l="zh">中文</button></div>
+</div></header>
+<main>
+<div class="page show" id="p-home">
+<div class="hero start"><div class="wrap"><div>
+<h1><span class="en no" lang="en">Every rural classroom, able to build its own tools.</span><span class="zh" lang="zh">让每一间乡村教室，都能自己造工具。</span><span class="sw" lang="sw">Kila darasa la kijijini liweze kutengeneza zana zake.</span></h1>
+<p><span class="en no" lang="en">SAY Foundation works with public school teachers in Zanzibar.</span><span class="zh" lang="zh">SAY 基金会和桑给巴尔公立学校的老师一起工作。</span><span class="sw" lang="sw">SAY Foundation inafanya kazi na walimu wa shule za umma Zanzibar.</span></p>
+<div class="choose">
+<a class="big one" href="classes/"><span><b><span class="en no" lang="en">I am a teacher: open a lesson</span><span class="zh" lang="zh">我是老师，我要上课</span><span class="sw" lang="sw">Mimi ni mwalimu: fungua somo</span></b><small><span class="en no" lang="en">Mimi ni mwalimu: fungua somo</span><span class="zh" lang="zh">Mimi ni mwalimu · I am a teacher</span><span class="sw" lang="sw">I am a teacher: open a lesson</span></small></span><i aria-hidden="true">→</i></a>
+<a class="big" href="#about"><span><b><span class="en no" lang="en">Get to know SAY</span><span class="zh" lang="zh">了解 SAY</span><span class="sw" lang="sw">Ijue SAY</span></b><small><span class="en no" lang="en">Who we are, our story, our research</span><span class="zh" lang="zh">我们是谁、历程、研究</span><span class="sw" lang="sw">Who we are, our story, our research</span></small></span><i aria-hidden="true">→</i></a>
+</div></div><img src="images/hero.jpg" alt="Li Xianyi teaching public school teachers at the SAY AI Lab in Mbuyu Tende, North Unguja" width="1600" height="1200"></div></div>
 
-<!-- ============================================================= -->
-<!-- 顶部导航栏 NAV                                                 -->
-<!-- ============================================================= -->
-<div style="position:sticky;top:0;z-index:50;background:rgba(28,26,22,.97);backdrop-filter:blur(8px);color:#F4EFE7">
-  <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 30px">
-    <div style="display:flex;align-items:center;gap:11px;cursor:pointer" onclick="showPage('home')">
-      <img src="images/say-logo.png" alt="SAY Foundation · AI Education" style="height:54px;width:auto;border-radius:10px;background:#F4EFE7;padding:6px 10px;display:block">
-      <div class="brand-sub" style="font:400 8.5px 'IBM Plex Mono';color:rgba(255,255,255,.5);letter-spacing:1px">EDUCATION · ZANZIBAR · SINCE 2012</div>
-    </div>
-    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-      <span class="nav-link active" data-page="home" onclick="showPage('home')"><span class="zh">首页</span><span class="en">Home</span></span>
-      <span class="nav-link" data-page="about" onclick="showPage('about')"><span class="zh">关于我们</span><span class="en">About</span></span>
-      <a class="nav-link" href="story.html"><span class="zh">历程</span><span class="en">Our story</span></a>
-      <a class="nav-link" href="gatherers-to-toolmakers.html"><span class="zh">文章一</span><span class="en">Essay 1</span></a>
-      <a class="nav-link" href="bridge-made-of-people.html"><span class="zh">文章二</span><span class="en">Essay 2</span></a>
-      <span class="nav-link" data-page="projects" onclick="showPage('projects')"><span class="zh">项目</span><span class="en">Programs</span></span>
-      <a class="nav-link" href="courses/"><span class="zh">AI Lab 课程包</span><span class="en">AI Lab courses</span></a>
-      <span class="nav-link" data-page="founder" onclick="showPage('founder')"><span class="zh">创始人</span><span class="en">Founder</span></span>
-      <span class="nav-link" data-page="partners" onclick="showPage('partners')"><span class="zh">研究合作</span><span class="en">Research partners</span></span>
-      <span onclick="toggleLang()" style="font:600 12px 'IBM Plex Mono';padding:7px 12px;border-radius:8px;cursor:pointer;border:1px solid rgba(255,255,255,.3);color:#8FBFAF;margin-left:4px"><span class="zh">EN</span><span class="en">中</span></span>
-    </div>
-  </div>
+<section id="lessons" style="padding-top:36px"><div class="wrap"><h2><span class="en no" lang="en">Lessons</span><span class="zh" lang="zh">课程</span><span class="sw" lang="sw">Masomo</span> <span class="tag"><span class="en no" lang="en">Test version</span><span class="zh" lang="zh">测试版</span><span class="sw" lang="sw">Jaribio</span></span></h2>
+<p class="lead"><span class="en no" lang="en">Choose a subject, then a class. Each lesson is one page: a short film, practice and a quiz.</span><span class="zh" lang="zh">先选科目，再选年级。每节课一页：短片、练习和小测。</span><span class="sw" lang="sw">Chagua somo, kisha chagua darasa. Kila kipindi ni ukurasa mmoja: filamu fupi, mazoezi na maswali.</span></p>
+<p class="test"><b><span class="en no" lang="en">TEST · Lessons not checked yet. A teacher must check first.</span><span class="zh" lang="zh">测试版，请老师先检查，再给学生用。</span><span class="sw" lang="sw">JARIBIO · Masomo bado hayajakaguliwa. Mwalimu akague kwanza.</span></b></p>
+<div class="subs"><a class="sub" style="--c:#1E5B4F" href="classes/#english"><b><span class="en no" lang="en">English</span><span class="zh" lang="zh">英语</span><span class="sw" lang="sw">Kiingereza</span></b><small><span class="en no" lang="en">Standard 1 to 4</span><span class="zh" lang="zh">小学一年级至四年级</span><span class="sw" lang="sw">Darasa la 1 hadi 4</span> · <span class="en no" lang="en">91 lessons</span><span class="zh" lang="zh">91 节课</span><span class="sw" lang="sw">Vipindi 91</span></small></a><a class="sub" style="--c:#A33B2A" href="classes/#chinese"><b><span class="en no" lang="en">Chinese</span><span class="zh" lang="zh">汉语</span><span class="sw" lang="sw">Kichina</span></b><small><span class="en no" lang="en">Form 1</span><span class="zh" lang="zh">中学一年级</span><span class="sw" lang="sw">Kidato cha 1</span> · <span class="en no" lang="en">19 lessons</span><span class="zh" lang="zh">19 节课</span><span class="sw" lang="sw">Vipindi 19</span></small></a><a class="sub" style="--c:#7A4B8C" href="classes/#chemistry"><b><span class="en no" lang="en">Chemistry</span><span class="zh" lang="zh">化学</span><span class="sw" lang="sw">Kemia</span></b><small><span class="en no" lang="en">Form 1 to 4</span><span class="zh" lang="zh">中学一年级至四年级</span><span class="sw" lang="sw">Kidato cha 1 hadi 4</span> · <span class="en no" lang="en">31 lessons</span><span class="zh" lang="zh">31 节课</span><span class="sw" lang="sw">Vipindi 31</span></small></a><a class="sub" style="--c:#3B7034" href="classes/#biology"><b><span class="en no" lang="en">Biology</span><span class="zh" lang="zh">生物</span><span class="sw" lang="sw">Baiolojia</span></b><small><span class="en no" lang="en">Form 1 to 4</span><span class="zh" lang="zh">中学一年级至四年级</span><span class="sw" lang="sw">Kidato cha 1 hadi 4</span> · <span class="en no" lang="en">26 lessons</span><span class="zh" lang="zh">26 节课</span><span class="sw" lang="sw">Vipindi 26</span></small></a><a class="sub" style="--c:#2C5F8A" href="classes/#physics"><b><span class="en no" lang="en">Physics</span><span class="zh" lang="zh">物理</span><span class="sw" lang="sw">Fizikia</span></b><small><span class="en no" lang="en">Form 1 to 4</span><span class="zh" lang="zh">中学一年级至四年级</span><span class="sw" lang="sw">Kidato cha 1 hadi 4</span> · <span class="en no" lang="en">34 lessons</span><span class="zh" lang="zh">34 节课</span><span class="sw" lang="sw">Vipindi 34</span></small></a><a class="sub" style="--c:#8A4F1D" href="classes/#computer-science"><b><span class="en no" lang="en">Computer Science</span><span class="zh" lang="zh">计算机</span><span class="sw" lang="sw">Sayansi ya Kompyuta</span></b><small><span class="en no" lang="en">Form 1 to 4 and 6</span><span class="zh" lang="zh">中学一年级至四年级、六年级</span><span class="sw" lang="sw">Kidato cha 1 hadi 4 na 6</span> · <span class="en no" lang="en">24 lessons</span><span class="zh" lang="zh">24 节课</span><span class="sw" lang="sw">Vipindi 24</span></small></a></div>
+<a class="other" href="courses/"><span><b><span class="en no" lang="en">Practice apps</span><span class="zh" lang="zh">练习 App</span><span class="sw" lang="sw">Programu za mazoezi</span></b> · <span class="en no" lang="en">34 subjects, for after the lesson</span><span class="zh" lang="zh">34 个科目，课后练习用</span><span class="sw" lang="sw">masomo 34, baada ya kipindi</span></span><span aria-hidden="true">→</span></a>
+</div></section>
+
+<section><div class="nums"><div class="wrap">
+<div><b>2012</b><span><span class="en" lang="en">the year Li Xianyi began teaching in Zanzibar</span><span class="zh" lang="zh">李鍌峄开始在桑给巴尔教书的那一年</span></span></div>
+<div><b>66</b><span><span class="en" lang="en">teachers came to our training in 2026, by the attendance lists</span><span class="zh" lang="zh">2026 年来参加培训的老师，按签到名单数</span></span></div>
+<div><b>23</b><span><span class="en" lang="en">teachers published their own lesson website, by our own count</span><span class="zh" lang="zh">发布了自己课程网站的老师，SAY 自己的统计</span></span></div>
+<div><b>7</b><span><span class="en" lang="en">taught a real class with a tool they made, by our own count</span><span class="zh" lang="zh">用自己做的工具上过课的老师，SAY 自己的统计</span></span></div>
+</div></div></section>
+
+<section><div class="wrap"><p class="intro"><span class="en" lang="en">Since 2016 we have worked beside local teachers. We believe the gap between frontier AI and rural classrooms will not close by sending finished tools from above. It closes when teachers learn to make their own. In 2027 we plan to run two AI Labs, at Tomondo in town and at Mbuyu Tende in the rural north, each training three groups of 30 to 50 teachers a year. We move step by step, keep clear records, and work with the Ministry of Education.</span><span class="zh" lang="zh">从 2016 年起，我们一直和本地老师一起工作。我们相信，从上面送来现成的工具，缩小不了前沿 AI 和乡村教室之间的距离；只有当老师学会自己做工具，这段距离才会缩小。2027 年，我们计划运行两个 AI 实验室：城区的 Tomondo 和北部乡村的 Mbuyu Tende，每个实验室每年培训三批老师，每批三十到五十人。我们一步一个脚印，记录清楚，并与教育部合作。</span></p></div></section>
+
+<section id="work"><div class="wrap"><h2><span class="en" lang="en">Research and essays</span><span class="zh" lang="zh">研究与文章</span></h2>
+<p class="lead"><span class="en" lang="en">We write down what we expect, what we counted and what we do not know yet.</span><span class="zh" lang="zh">我们写下自己的预期、数出来的结果，以及还不知道的事。</span></p>
+<div class="cards"><a class="card" style="--c:#1E5B4F" href="https://doi.org/10.1111/tgis.70413"><small><span class="en" lang="en">Journal paper · 2026</span><span class="zh" lang="zh">期刊论文 · 2026</span></small><b><span class="en" lang="en">Blending Generative AI and Traditional Pedagogy in Geography Education</span><span class="zh" lang="zh">生成式 AI 与传统教学在地理课上的结合（英文论文）</span></b><p><span class="en" lang="en">A 2025 pilot study in Tanzania, with researchers from universities in the United States. Published in Transactions in GIS, open access.</span><span class="zh" lang="zh">2025 年在坦桑尼亚做的试点研究，与美国几所大学的研究者合作，发表于 Transactions in GIS，可免费阅读。</span></p></a><a class="card" style="--c:#1E5B4F" href="teachers-keep-the-tools-they-fix.html"><small><span class="en" lang="en">Essay 3 · 27 December 2026</span><span class="zh" lang="zh">文章三 · 2026 年 12 月 27 日</span></small><b><span class="en" lang="en">Do Teachers Keep the AI Tools They Fix?</span><span class="zh" lang="zh">老师亲手修改的 AI 工具会留在课堂上吗？</span></b><p><span class="en" lang="en">A prediction written down before the test, with the result that would prove it wrong.</span><span class="zh" lang="zh">检验之前先写下的预测，也写明什么结果算错。</span></p></a><a class="card" style="--c:#1E5B4F" href="bridge-made-of-people.html"><small><span class="en" lang="en">Essay 2 · 20 December 2026</span><span class="zh" lang="zh">文章二 · 2026 年 12 月 20 日</span></small><b><span class="en" lang="en">From the AI Frontier to a Classroom Floor</span><span class="zh" lang="zh">从 AI 最前沿，到坐在地上的教室</span></b><p><span class="en" lang="en">How big the gap is, what the research says, and what teachers can do about it.</span><span class="zh" lang="zh">差距有多大，研究怎么说，老师能做什么。</span></p></a><a class="card" style="--c:#1E5B4F" href="gatherers-to-toolmakers.html"><small><span class="en" lang="en">Essay 1 · December 2026</span><span class="zh" lang="zh">文章一 · 2026 年 12 月</span></small><b><span class="en" lang="en">From Gatherers to Toolmakers</span><span class="zh" lang="zh">从采集者到造器者</span></b><p><span class="en" lang="en">Why a teacher should make tools, and not only pick them.</span><span class="zh" lang="zh">为什么老师要自己做工具，而不只是拿来用。</span></p></a></div></div></section>
+
+<section><div class="wrap two"><div><h2><span class="en" lang="en">For teachers in 2027</span><span class="zh" lang="zh">2027 年的教师培训</span></h2>
+<p class="lead"><span class="en" lang="en"><b>Python for Teachers</b> is a free two-day workshop for public school teachers who have never written code. We plan to run it twice, in May and June 2027, at Tomondo and at Mbuyu Tende.</span><span class="zh" lang="zh"><b>Python for Teachers（教师 Python 工作坊）</b>为期两天，免费，面向从没写过代码的公立学校老师。计划 2027 年五月和六月各办一次，地点在 Tomondo 和 Mbuyu Tende。</span></p>
+<p style="margin-top:20px"><a class="btn dark" href="python-for-teachers/"><span class="en" lang="en">See the workshop</span><span class="zh" lang="zh">查看工作坊</span></a></p></div>
+<figure><img src="images/project-training.jpg" alt="Two teachers building a lesson page on laptops" loading="lazy" width="1600" height="1200"></figure></div></section>
+
+<div class="wrap"><div class="band"><div><h3><span class="en" lang="en">Do you study how teachers use AI?</span><span class="zh" lang="zh">你在研究老师怎样使用 AI 吗？</span></h3><p><span class="en" lang="en">Our two sites are open to researchers as a field base.</span><span class="zh" lang="zh">我们的两个站点欢迎研究者作为田野基地。</span></p></div><a class="btn dark" href="#partners"><span class="en" lang="en">How we work together</span><span class="zh" lang="zh">怎样合作</span></a></div></div>
 </div>
 
-<!-- ============================================================= -->
-<!-- 首页 HOME                                                      -->
-<!-- ============================================================= -->
-<div class="page show" id="page-home">
-  <div style="position:relative;background:#12261F;color:#F4EFE7;overflow:hidden">
-    <div style="position:absolute;inset:0;opacity:.09;background:repeating-linear-gradient(115deg,#F4EFE7 0 1px,transparent 1px 14px)"></div>
-    <div class="wrap" style="position:relative;padding:70px 30px 60px;display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center">
-      <div>
-        <div style="font:500 10.5px 'IBM Plex Mono';letter-spacing:3px;color:#8FBFAF;text-transform:uppercase;margin-bottom:18px">Knowledge Sovereignty for the Global South</div>
-        <div style="font-family:'Newsreader',serif;font-weight:600;font-size:46px;line-height:1.1;letter-spacing:-1px">
-          <span class="zh">让每一间乡村教室,都拥有自己造工具的能力。</span>
-          <span class="en">Every rural classroom, able to build its own tools.</span>
-        </div>
-        <div style="font:400 15px/1.65 'IBM Plex Sans';color:#CFC7B7;margin:20px 0 28px">
-          <span class="zh">SAY 基金会是一家在坦桑尼亚桑给巴尔注册的教育公益组织。自 2012 年起,我们免费赋能弱势群体,近年专注把人工智能带进桑给巴尔的乡村课堂——不是替代教师,而是让教师成为自己数字工具的作者。</span>
-          <span class="en">SAY Foundation is an education nonprofit registered in Zanzibar, Tanzania. Since 2012 we have empowered underserved communities for free, and today we bring AI into Zanzibar's rural classrooms — not to replace teachers, but to make them the authors of their own digital tools.</span>
-        </div>
-        <div style="display:flex;gap:12px;flex-wrap:wrap">
-          <span style="font:600 13px 'IBM Plex Sans';background:#8FBFAF;color:#12261F;padding:12px 22px;border-radius:9px;cursor:pointer" onclick="showPage('partners')"><span class="zh">研究合作 →</span><span class="en">Work with us on research →</span></span>
-          <span style="font:600 13px 'IBM Plex Sans';border:1px solid rgba(255,255,255,.3);color:#F4EFE7;padding:12px 22px;border-radius:9px;cursor:pointer" onclick="showPage('projects')"><span class="zh">了解项目</span><span class="en">Our programs</span></span>
-        </div>
-      </div>
-      <!-- 图片位 1:首页主图 → 放 images/hero.jpg -->
-      <div class="imgslot" style="aspect-ratio:4/3;border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.05)">
-        <img src="images/hero.jpg" alt="" onerror="this.style.display='none'">
-        <div class="lab" style="color:rgba(255,255,255,.55)">首页主图 HERO<br>images/hero.jpg</div>
-      </div>
-    </div>
-  </div>
+<div class="page" id="p-about"><div class="wrap n">
+<h1><span class="en" lang="en">About SAY Foundation</span><span class="zh" lang="zh">关于 SAY 基金会</span></h1>
+<p class="lead"><span class="en" lang="en">After someone learns to fish, they should also make the net. This has been our belief from the start.</span><span class="zh" lang="zh">授人以渔之后，渔具也应由渔者自己制造。从一开始，我们就这样相信。</span></p>
+<div class="tiles"><a class="tile" style="--c:#95412C" href="story.html"><b><span class="en" lang="en">Our story</span><span class="zh" lang="zh">我们的历程</span></b><small><span class="en" lang="en">With photos, from 2012</span><span class="zh" lang="zh">从 2012 年讲起，有照片</span></small></a><a class="tile" style="--c:#95412C" href="#programs"><b><span class="en" lang="en">Programmes</span><span class="zh" lang="zh">项目</span></b><small><span class="en" lang="en">Training, AI Labs, lesson pages</span><span class="zh" lang="zh">培训、AI 实验室、课程网页</span></small></a><a class="tile" style="--c:#95412C" href="#founder"><b><span class="en" lang="en">Founder</span><span class="zh" lang="zh">创始人</span></b><small><span class="en" lang="en">Li Xianyi 李鍌峄</span><span class="zh" lang="zh">李鍌峄</span></small></a><a class="tile" style="--c:#95412C" href="#partners"><b><span class="en" lang="en">Research partners</span><span class="zh" lang="zh">研究合作</span></b><small><span class="en" lang="en">Two field sites in Zanzibar</span><span class="zh" lang="zh">桑给巴尔的两个站点</span></small></a><a class="tile" style="--c:#95412C" href="#work"><b><span class="en" lang="en">Research and essays</span><span class="zh" lang="zh">研究与文章</span></b><small><span class="en" lang="en">One journal paper, three essays</span><span class="zh" lang="zh">一篇期刊论文，三篇文章</span></small></a><a class="tile" style="--c:#95412C" href="python-for-teachers/"><b><span class="en" lang="en">Python for Teachers</span><span class="zh" lang="zh">教师 Python 工作坊</span></b><small><span class="en" lang="en">Free, May and June 2027</span><span class="zh" lang="zh">免费，2027 年五月和六月</span></small></a></div>
+<figure style="margin-top:26px"><img src="images/about.jpg" alt="Teachers and SAY staff talking in the AI Lab" width="1600" height="1200" style="border-radius:14px;aspect-ratio:16/8;object-fit:cover"></figure>
+<h2 style="margin-top:44px"><span class="en" lang="en">Our path</span><span class="zh" lang="zh">我们的历程</span></h2>
+<ul class="years">
+<li><b>2012</b><p><span class="en" lang="en">Li Xianyi comes to Zanzibar to teach Chinese at the State University of Zanzibar, and gives free classes in her spare time.</span><span class="zh" lang="zh">李鍌峄来到桑给巴尔，在桑给巴尔国立大学教中文，业余时间免费上课。</span></p></li>
+<li><b>2016</b><p><span class="en" lang="en">She founds Chiwahili Culture, the organisation that later becomes SAY.</span><span class="zh" lang="zh">创办 Chiwahili Culture，也就是 SAY 的前身。</span></p></li>
+<li><b>2021</b><p><span class="en" lang="en">SAY Foundation is registered, and signs a Memorandum of Understanding with Zanzibar's Ministry of Education and Vocational Training.</span><span class="zh" lang="zh">SAY 基金会注册成立，并与桑给巴尔教育与职业培训部签署合作备忘录。</span></p></li>
+<li><b>2023</b><p><span class="en" lang="en">After two years of training local teachers, Chinese becomes an elective language in eight pilot secondary schools.</span><span class="zh" lang="zh">经过两年的本土教师培训，汉语成为八所试点中学的选修外语。</span></p></li>
+<li><b>2024</b><p><span class="en" lang="en">The agreement with the Ministry is renewed until 2029.</span><span class="zh" lang="zh">与教育部的备忘录续签，有效期到 2029 年。</span></p></li>
+<li><b>2025</b><p><span class="en" lang="en">First AI training for teachers, and a field study with universities in the United States. The AI Education Centre opens at Mbuyu Tende, North Unguja.</span><span class="zh" lang="zh">第一次面向教师的 AI 培训，并与美国几所大学合作田野研究。北区 Mbuyu Tende 的 AI 教育中心启用。</span></p></li>
+<li><b>2026</b><p><span class="en" lang="en">66 teachers come to our training. 23 publish their own lesson website and 7 teach a class with a tool they made.</span><span class="zh" lang="zh">66 位老师参加培训，23 位发布了自己的课程网站，7 位用自己做的工具上了课。</span></p></li>
+<li><b>2027</b><p><span class="en" lang="en">Two AI Labs, three groups of teachers a year in each, and a first count of who still uses their own tool after a semester.</span><span class="zh" lang="zh">两个 AI 实验室，每个实验室一年培训三批老师；第一次去数，一个学期后还有多少老师在用自己的工具。</span></p></li>
+</ul>
+<p style="margin-top:18px"><a href="story.html"><span class="en" lang="en">Read the full story, with photos</span><span class="zh" lang="zh">阅读完整的历程和照片</span></a></p>
+<div class="box"><h3><span class="en" lang="en">Registration</span><span class="zh" lang="zh">注册信息</span></h3><p><span class="en" lang="en">Sino-Africa Youth Foundation (SAY). Registered on 13 October 2021 by the Registrar of Societies, Zanzibar, under the Societies Act No. 6 of 1995. Registration number Z0000127382.</span><span class="zh" lang="zh">Sino-Africa Youth Foundation（SAY）。2021 年 10 月 13 日由桑给巴尔社团注册处依据 1995 年第 6 号《社团法》注册，注册号 Z0000127382。</span></p></div>
+<div class="box"><h3><span class="en" lang="en">What we hold to</span><span class="zh" lang="zh">我们的原则</span></h3><p><span class="en" lang="en">Clear records. Money spent on what it was given for. Equal partners. We promise careful work, not miracles.</span><span class="zh" lang="zh">记录清楚，专款专用，平等合作。我们承诺认真做事，不承诺奇迹。</span></p></div>
+</div></div>
 
-  <!-- 数据条 -->
-  <div style="background:#1C1A16;color:#F4EFE7;border-top:1px solid rgba(255,255,255,.08)">
-    <div class="wrap" style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.08)">
-      <div style="background:#1C1A16;padding:26px 20px;text-align:center"><div style="font-family:'Newsreader',serif;font-weight:600;font-size:32px;color:#8FBFAF">2012</div><div style="font:400 11px 'IBM Plex Sans';color:#9A9284;margin-top:4px"><span class="zh">在桑给巴尔从事教育公益的起始年</span><span class="en">Education work in Zanzibar since</span></div></div>
-      <div style="background:#1C1A16;padding:26px 20px;text-align:center"><div style="font-family:'Newsreader',serif;font-weight:600;font-size:32px;color:#8FBFAF">60+</div><div style="font:400 11px 'IBM Plex Sans';color:#9A9284;margin-top:4px"><span class="zh">2026 年接受 AI 培训的教师</span><span class="en">Teachers trained in AI in 2026</span></div></div>
-      <div style="background:#1C1A16;padding:26px 20px;text-align:center"><div style="font-family:'Newsreader',serif;font-weight:600;font-size:32px;color:#8FBFAF">23</div><div style="font:400 11px 'IBM Plex Sans';color:#9A9284;margin-top:4px"><span class="zh">发布了自己课程网站的教师</span><span class="en">Teachers who published their own lesson sites</span></div></div>
-      <div style="background:#1C1A16;padding:26px 20px;text-align:center"><div style="font-family:'Newsreader',serif;font-weight:600;font-size:32px;color:#8FBFAF">AI</div><div style="font:400 11px 'IBM Plex Sans';color:#9A9284;margin-top:4px"><span class="zh">乡村教学实验室</span><span class="en">Rural AI labs</span></div></div>
-    </div>
-  </div>
+<div class="page" id="p-programs"><div class="wrap n">
+<h1><span class="en" lang="en">Our programmes</span><span class="zh" lang="zh">我们的项目</span></h1>
+<section class="two" style="padding-top:36px"><div><h3><span class="en" lang="en">AI training for teachers</span><span class="zh" lang="zh">教师 AI 培训</span></h3><p class="lead"><span class="en" lang="en">Primary and secondary teachers learn to plan lessons, make activities and build their own lesson pages with AI. We measure what changes with tests before and after, and by visiting lessons.</span><span class="zh" lang="zh">中小学老师学习用 AI 备课、设计活动、做自己的课程网页。我们用培训前后的测验和听课来衡量变化。</span></p></div><img src="images/project-lab.jpg" alt="A training session in the AI Lab" loading="lazy" width="1600" height="1200"></section>
+<section class="two"><img src="images/build-4-lab.jpg" alt="The SAY Foundation AI Lab, with a painted wall" loading="lazy" width="1700" height="1275"><div><h3><span class="en" lang="en">AI Labs beside schools</span><span class="zh" lang="zh">建在学校旁边的 AI 实验室</span></h3><p class="lead"><span class="en" lang="en">A Lab is a simple room with laptops, a projector and a router, open to teachers after school. SAY brings the equipment, the course and the training. The partner school brings the room, the power and its teachers.</span><span class="zh" lang="zh">实验室就是一间简单的教室，有笔记本电脑、投影仪和路由器，老师放学后可以来用。SAY 负责设备、课程和培训，合作学校负责场地、电力和师资。</span></p></div></section>
+<section class="two"><div><h3><span class="en" lang="en">Lesson pages made by teachers</span><span class="zh" lang="zh">老师自己做的课程网页</span></h3><p class="lead"><span class="en" lang="en">Teachers publish what they make and use it in class. We call them TZ Walimu: teachers who check, correct and build their own tools.</span><span class="zh" lang="zh">老师把做好的网页发布出来，在课堂上使用。我们称他们为 TZ Walimu：会检查、会改正、会自己做工具的老师。</span></p></div><img src="images/teacher-page-on-phone.jpg" alt="A geography lesson page in Kiswahili, made by a teacher, open on a phone" loading="lazy" style="aspect-ratio:4/3;object-fit:cover"></section>
+<section><h3><span class="en" lang="en">Support for pupils</span><span class="zh" lang="zh">学生支持</span></h3><p class="lead"><span class="en" lang="en">Since 2016 SAY has given food, school uniforms and school supplies to orphaned and low-income pupils. We register every item that we hand out.</span><span class="zh" lang="zh">从 2016 年起，SAY 为孤儿和贫困学生提供食物、校服和学习用品，每一件都登记发放。</span></p></section>
+<section style="padding-top:36px"><h3><span class="en" lang="en">Research</span><span class="zh" lang="zh">研究</span></h3><p class="lead"><span class="en" lang="en">We work with universities to turn what happens in these classrooms into studies that others can read and test.</span><span class="zh" lang="zh">我们与大学合作，把这些课堂里发生的事写成别人可以阅读、可以检验的研究。</span> <a href="https://doi.org/10.1111/tgis.70413"><span class="en" lang="en">Read the 2026 paper</span><span class="zh" lang="zh">阅读 2026 年的论文</span></a></p></section>
+</div></div>
 
-  <!-- 三件事 -->
-  <div class="wrap" style="padding:56px 30px 30px">
-    <div style="font-family:'Newsreader',serif;font-weight:600;font-size:14px;color:#95412C;text-align:center;letter-spacing:2px;text-transform:uppercase"><span class="zh">我们做什么</span><span class="en">What we do</span></div>
-    <div style="font-family:'Newsreader',serif;font-weight:600;font-size:30px;text-align:center;margin:6px 0 34px"><span class="zh">三件事,一个信念</span><span class="en">Three things, one belief</span></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px">
-      <div style="background:#fff;border:1px solid #E0D8C9;border-radius:14px;padding:24px 22px;border-top:4px solid #1E5B4F"><div style="font-size:26px">🧑🏫</div><div style="font:600 16px 'IBM Plex Sans';margin:10px 0 6px"><span class="zh">教师 AI 赋能</span><span class="en">Teacher AI empowerment</span></div><div style="font:400 12.5px/1.6 'IBM Plex Sans';color:#5F594E"><span class="zh">培训一线教师用 AI 自建课件与教学工具,让技术真正落进课堂,而非停在口号。</span><span class="en">Training frontline teachers to build courseware and tools with AI — technology in the classroom, not in slogans.</span></div></div>
-      <div style="background:#fff;border:1px solid #E0D8C9;border-radius:14px;padding:24px 22px;border-top:4px solid #A8761A"><div style="font-size:26px">🏫</div><div style="font:600 16px 'IBM Plex Sans';margin:10px 0 6px"><span class="zh">乡村实验室援建</span><span class="en">Rural lab building</span></div><div style="font:400 12.5px/1.6 'IBM Plex Sans';color:#5F594E"><span class="zh">在资源匮乏的乡村学校援建 AI 教学实验室,让偏远地区的孩子第一次接触前沿工具。</span><span class="en">Building AI teaching labs in under-resourced rural schools, giving remote children their first contact with frontier tools.</span></div></div>
-      <div style="background:#fff;border:1px solid #E0D8C9;border-radius:14px;padding:24px 22px;border-top:4px solid #95412C"><div style="font-size:26px">🤝</div><div style="font:600 16px 'IBM Plex Sans';margin:10px 0 6px"><span class="zh">弱势群体支持</span><span class="en">Support for the vulnerable</span></div><div style="font:400 12.5px/1.6 'IBM Plex Sans';color:#5F594E"><span class="zh">十余年为孤儿与贫困儿童提供食品、医疗、学习用品,教育之外守护基本尊严。</span><span class="en">For over a decade, food, healthcare and school supplies for orphans and poor children — dignity beyond education.</span></div></div>
-    </div>
-  </div>
+<div class="page" id="p-founder"><div class="wrap n">
+<div class="two" style="grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:start" id="fgrid"><img src="images/founder.jpg" alt="Li Xianyi" width="820" height="1000" style="max-width:320px">
+<div><h1>Li Xianyi <span lang="zh">李鍌峄</span></h1><p style="color:var(--rust);font-weight:600;margin:8px 0 18px"><span class="en" lang="en">Founder and Executive Director, SAY Foundation</span><span class="zh" lang="zh">SAY 基金会创始人、执行主任</span></p>
+<p><span class="en" lang="en">Li Xianyi was an associate professor of Chinese literature in Guizhou, China. In 2012 she came to Zanzibar to teach Chinese at the State University of Zanzibar. Alongside her job she gave free classes and helped students with fees, supplies and scholarships.</span><span class="zh" lang="zh">李鍌峄曾是中国贵州的汉语言文学副教授。2012 年，她来到桑给巴尔，在桑给巴尔国立大学教中文。工作之余，她免费上课，并在学费、物资和奖学金方面帮助学生。</span></p>
+<p><span class="en" lang="en">In 2016 she left her university post and stayed. She founded Chiwahili Culture, which became SAY Foundation in 2021. She designs and teaches the AI courses herself, and studies what happens when teachers become makers of their own tools.</span><span class="zh" lang="zh">2016 年，她辞去大学教职，留了下来，创办了 Chiwahili Culture，2021 年成为 SAY 基金会。AI 课程由她自己设计、自己教，她也在研究老师开始自己做工具以后会发生什么。</span></p>
+<blockquote><span class="en" lang="en">“Kindness needs method: clear rules, evidence that others can check, and equal partners.”</span><span class="zh" lang="zh">“善良需要方法：清晰的规则、可验证的证据和平等的合作。”</span></blockquote></div></div>
+</div></div>
 
-  <!-- SAY AI Lab 课程资源包(测试版) Course Resource Pack, test version:34 个学习 App,一科一个,各自一页,在 courses/ 文件夹里 -->
-  <div class="wrap" style="padding:26px 30px 30px">
-    <div style="font-family:'Newsreader',serif;font-weight:600;font-size:14px;color:#95412C;text-align:center;letter-spacing:2px;text-transform:uppercase"><span class="zh">SAY AI Lab · AI 实验室</span><span class="en">SAY AI Lab</span></div>
-    <div style="font-family:'Newsreader',serif;font-weight:600;font-size:30px;text-align:center;margin:6px 0 10px"><span class="zh">课程资源包</span><span class="en">Course Resource Pack</span> <span style="display:inline-block;vertical-align:middle;position:relative;top:-4px;margin-left:6px;padding:3px 11px;border-radius:999px;background:#A8761A;color:#fff;font:600 12.5px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.5px"><span class="zh">测试版</span><span class="en">Test version</span></span></div>
-    <div style="font:400 13.5px/1.6 'IBM Plex Sans';color:#5F594E;text-align:center;max-width:700px;margin:0 auto 22px"><span class="zh">AI 实验室做的 34 个学习 App，一科一个，从小学一年级到中学六年级。手机上就能用，按坦桑尼亚和桑给巴尔的教学大纲编写。这是测试版，还没有老师检查过：请先不要拿来上课，学生使用之前，请该科老师先检查每个单元。</span><span class="en">34 learning apps from the SAY AI Lab, one subject each, from Standard 1 to Form 6. They open on a phone and follow the Tanzania and Zanzibar syllabuses. This is a test version and no teacher has checked it yet: please do not teach with it yet. A teacher of the subject checks each unit before pupils use it.</span></div>
-    <div class="cp-row"><div class="cp-h" style="color:#226529"><span class="zh">小学 · 4 个</span><span class="en">Primary school · 4</span></div><div class="cp-links" style="--c:#226529"><a class="cp-link" href="courses/environment-health/"><span class="zh">环境与健康</span><span class="en">Environment and Health</span></a><a class="cp-link" href="courses/science-technology/"><span class="zh">科学与技术</span><span class="en">Science and Technology</span></a><a class="cp-link" href="courses/social-studies/"><span class="zh">社会</span><span class="en">Social Studies</span></a><a class="cp-link" href="courses/creative-arts-sports/"><span class="zh">艺术与体育</span><span class="en">Creative Arts and Sports</span></a></div></div>
-    <div class="cp-row"><div class="cp-h" style="color:#1F4F9C"><span class="zh">小学和中学都有 · 9 个</span><span class="en">Primary and secondary school · 9</span></div><div class="cp-links" style="--c:#1F4F9C"><a class="cp-link" href="courses/kiswahili/"><span class="zh">斯瓦希里语</span><span class="en">Kiswahili</span></a><a class="cp-link" href="courses/maths/"><span class="zh">数学</span><span class="en">Mathematics</span></a><a class="cp-link" href="courses/english/"><span class="zh">英语</span><span class="en">English</span></a><a class="cp-link" href="courses/geography/"><span class="zh">地理</span><span class="en">Geography</span></a><a class="cp-link" href="courses/history-tanzania-ethics/"><span class="zh">坦桑尼亚历史与道德</span><span class="en">History of Tanzania and Ethics</span></a><a class="cp-link" href="courses/islamic-religious-education/"><span class="zh">伊斯兰宗教教育</span><span class="en">Islamic Religious Education</span></a><a class="cp-link" href="courses/arabic/"><span class="zh">阿拉伯语</span><span class="en">Arabic</span></a><a class="cp-link" href="courses/french/"><span class="zh">法语</span><span class="en">French</span></a><a class="cp-link" href="courses/chinese/"><span class="zh">汉语</span><span class="en">Chinese</span></a></div></div>
-    <div class="cp-row"><div class="cp-h" style="color:#74307C"><span class="zh">中学 · 21 个</span><span class="en">Secondary school · 21</span></div><div class="cp-links" style="--c:#74307C"><a class="cp-link" href="courses/biology/"><span class="zh">生物</span><span class="en">Biology</span></a><a class="cp-link" href="courses/chemistry/"><span class="zh">化学</span><span class="en">Chemistry</span></a><a class="cp-link" href="courses/physics/"><span class="zh">物理</span><span class="en">Physics</span></a><a class="cp-link" href="courses/history/"><span class="zh">历史</span><span class="en">History</span></a><a class="cp-link" href="courses/literature-english/"><span class="zh">英语文学</span><span class="en">Literature in English</span></a><a class="cp-link" href="courses/kiswahili-literature/"><span class="zh">斯瓦希里语文学</span><span class="en">Kiswahili Literature</span></a><a class="cp-link" href="courses/computer-science/"><span class="zh">计算机科学</span><span class="en">Computer Science</span></a><a class="cp-link" href="courses/additional-maths/"><span class="zh">附加数学</span><span class="en">Additional Mathematics</span></a><a class="cp-link" href="courses/book-keeping/"><span class="zh">簿记与会计</span><span class="en">Book-keeping and Accountancy</span></a><a class="cp-link" href="courses/business-studies/"><span class="zh">商业</span><span class="en">Business Studies</span></a><a class="cp-link" href="courses/economics/"><span class="zh">经济学</span><span class="en">Economics</span></a><a class="cp-link" href="courses/agriculture/"><span class="zh">农业</span><span class="en">Agriculture</span></a><a class="cp-link" href="courses/food-nutrition/"><span class="zh">食品与营养</span><span class="en">Food and Human Nutrition</span></a><a class="cp-link" href="courses/textiles/"><span class="zh">纺织与服装</span><span class="en">Textiles and Garment Construction</span></a><a class="cp-link" href="courses/bible-knowledge-divinity/"><span class="zh">圣经知识与神学</span><span class="en">Bible Knowledge and Divinity</span></a><a class="cp-link" href="courses/fine-art/"><span class="zh">美术</span><span class="en">Fine Art</span></a><a class="cp-link" href="courses/music/"><span class="zh">音乐</span><span class="en">Music</span></a><a class="cp-link" href="courses/theatre-arts/"><span class="zh">戏剧艺术</span><span class="en">Theatre Arts</span></a><a class="cp-link" href="courses/sport-studies/"><span class="zh">体育</span><span class="en">Sport Studies</span></a><a class="cp-link" href="courses/academic-communication/"><span class="zh">学术交流</span><span class="en">Academic Communication</span></a><a class="cp-link" href="courses/tourism/"><span class="zh">旅游</span><span class="en">Tourism</span></a></div></div>
-    <div style="text-align:center;margin-top:20px"><a href="courses/" style="display:inline-block;background:#12261F;color:#F4EFE7;font:600 14px 'IBM Plex Sans';padding:11px 20px;border-radius:10px"><span class="zh">打开课程资源包和使用说明 →</span><span class="en">Open the pack and how to use it →</span></a></div>
-    <div style="text-align:center;margin-top:14px;font:400 13.5px/1.6 'IBM Plex Sans';color:#5F594E"><span class="zh">我们为什么做这些 App，2027 年怎样检验：</span><span class="en">Why we made these apps, and how 2027 will test them: </span><a href="teachers-keep-the-tools-they-fix.html" style="color:#1E5B4F;font-weight:600;text-decoration:underline;text-underline-offset:3px"><span class="zh">老师亲手修改的 AI 工具会留在课堂上吗？</span><span class="en">Do Teachers Keep the AI Tools They Fix?</span></a></div>
-  </div>
-
-  <!-- 图片位 2 + 视频位:项目图集 / 宣传片 -->
-  <div class="wrap" style="padding:14px 30px 30px;display:grid;grid-template-columns:1fr 1fr;gap:16px">
-    <!-- 图片位 2:项目实景图 → images/gallery.jpg -->
-    <div class="imgslot" style="height:260px">
-      <img src="images/gallery.jpg" alt="" onerror="this.style.display='none'">
-      <div class="lab">项目实景图 GALLERY<br>images/gallery.jpg</div>
-    </div>
-    <!-- 视频位:宣传片 → videos/intro.mp4(封面图 images/video-cover.jpg) -->
-    <div class="imgslot" style="height:260px;padding:0">
-      <video controls playsinline poster="images/video-cover.jpg" onerror="this.style.display='none'">
-        <source src="videos/intro.mp4" type="video/mp4">
-      </video>
-      <div class="lab">宣传视频 VIDEO<br>videos/intro.mp4</div>
-    </div>
-  </div>
-
-  <div class="wrap" style="padding:6px 30px 64px">
-    <div style="background:#E4EDE8;border:1px solid #CFE0D8;border-radius:14px;padding:30px 34px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap">
-      <div><div style="font-family:'Newsreader',serif;font-weight:600;font-size:22px;color:#12261F"><span class="zh">想在这里做研究?</span><span class="en">Want to do research here?</span></div><div style="font:400 13px 'IBM Plex Sans';color:#3E6B5D;margin-top:4px"><span class="zh">我们欢迎学者、研究人员和教师，把这里作为田野基地。</span><span class="en">We welcome scholars, researchers and teachers who want to use our sites as a field base.</span></div></div>
-      <span style="font:600 13px 'IBM Plex Sans';background:#1E5B4F;color:#fff;padding:12px 24px;border-radius:9px;cursor:pointer;white-space:nowrap" onclick="showPage('partners')"><span class="zh">了解详情 →</span><span class="en">See details →</span></span>
-    </div>
-  </div>
-</div>
-
-<!-- ============================================================= -->
-<!-- 关于我们 ABOUT                                                 -->
-<!-- ============================================================= -->
-<div class="page" id="page-about">
-  <div class="wrap" style="max-width:860px;padding:52px 30px 64px">
-    <div style="font:500 10.5px 'IBM Plex Mono';letter-spacing:3px;color:#95412C;text-transform:uppercase">About the Foundation</div>
-    <div style="font-family:'Newsreader',serif;font-weight:600;font-size:36px;margin:8px 0 0"><span class="zh">关于 SAY 基金会</span><span class="en">About SAY Foundation</span></div>
-    <div style="font:italic 400 16px/1.6 'Newsreader',serif;color:#5F594E;margin:10px 0 26px"><span class="zh">“授人以渔之后,渔具应由渔者自己制造。”——这是 SAY 十余年不变的信念。</span><span class="en">“After teaching someone to fish, the net should be made by the fisher.” — SAY's belief for over a decade.</span></div>
-    <!-- 图片位 3:团队/现场合影 → images/about.jpg -->
-    <div class="imgslot" style="height:230px;margin-bottom:30px">
-      <img src="images/about.jpg" alt="" onerror="this.style.display='none'">
-      <div class="lab">团队 / 现场合影<br>images/about.jpg</div>
-    </div>
-
-    <div style="font-family:'Newsreader',serif;font-weight:600;font-size:20px;border-bottom:2px solid #1C1A16;padding-bottom:8px;margin-bottom:16px"><span class="zh">我们的历程</span><span class="en">Our journey</span></div>
-    <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:34px">
-      <div style="display:flex;gap:16px"><div style="flex:none;font:600 13px 'IBM Plex Mono';color:#1E5B4F;width:66px">2012</div><div style="font:400 13px/1.65 'IBM Plex Sans';color:#3A352C"><span class="zh">作为中国高校公派教师初到桑给巴尔,在桑给巴尔国立大学任教中文,负责汉语言文化课程建设;业余免费支教,资助学生食宿、学费与物资。</span><span class="en">Arrived in Zanzibar as a teacher dispatched by a Chinese university; taught Chinese at the State University of Zanzibar, building the Chinese language & culture curriculum; volunteered and funded students' board, tuition and supplies.</span></div></div>
-      <div style="display:flex;gap:16px"><div style="flex:none;font:600 13px 'IBM Plex Mono';color:#1E5B4F;width:66px">2016</div><div style="font:400 13px/1.65 'IBM Plex Sans';color:#3A352C"><span class="zh">创办基金会前身 Chiwahili Culture,系统化开展个人教育公益。</span><span class="en">Founded the foundation's predecessor, Chiwahili Culture, systematizing her education philanthropy.</span></div></div>
-      <div style="display:flex;gap:16px"><div style="flex:none;font:600 13px 'IBM Plex Mono';color:#1E5B4F;width:66px">2021</div><div style="font:400 13px/1.65 'IBM Plex Sans';color:#3A352C"><span class="zh">更名为 SAY 基金会,同年与桑给巴尔教育部签署合作备忘录;自筹经费培训政府中小学本土汉语教师逾 200 人次,推动汉语课程进入政府教育体系,成为八所试点中学的外语选修课。</span><span class="en">Renamed SAY Foundation; signed an MoU with Zanzibar's Ministry of Education the same year; self-funded training of 200+ local Chinese-language teachers, after which Chinese became an elective foreign language in eight pilot secondary schools.</span></div></div>
-      <div style="display:flex;gap:16px"><div style="flex:none;font:600 13px 'IBM Plex Mono';color:#1E5B4F;width:66px">2024</div><div style="font:400 13px/1.65 'IBM Plex Sans';color:#3A352C"><span class="zh">启动 AI 赋能教育项目筹备,为五所中小学配备 SAY Room(课桌椅、教材、黑板、美术用品),一所小学提供免费午餐,并持续开展各科教师赋能培训。</span><span class="en">Launched AI-for-education preparation; equipped five schools with SAY Rooms (desks, textbooks, blackboards, art supplies), free lunch at one primary school, and ongoing teacher training.</span></div></div>
-      <div style="display:flex;gap:16px"><div style="flex:none;font:600 13px 'IBM Plex Mono';color:#1E5B4F;width:66px">2025</div><div style="font:400 13px/1.65 'IBM Plex Sans';color:#3A352C"><span class="zh">建立 SAY AI 教育中心,两年内完成城区与北区农村中小学教师两期培训,注册逾 100 人次;同期开展科研,反哺修正 AI 培训方案。</span><span class="en">Established the SAY AI Education Center; trained urban and northern-rural teachers over two cohorts (100+ registrations), with concurrent research refining the model.</span></div></div>
-      <div style="display:flex;gap:16px"><div style="flex:none;font:600 13px 'IBM Plex Mono';color:#1E5B4F;width:66px">2026</div><div style="font:400 13px/1.65 'IBM Plex Sans';color:#3A352C"><span class="zh">为 AI 教育中心安装太阳能供电与 30 余台电脑等智能设备,培训教师并跟踪观测田野学员的 AI 教学应用。</span><span class="en">Installed solar power and 30+ computers at the AI Center; trained and field-tracked teachers using AI in class.</span></div></div>
-    </div>
-
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:30px">
-      <div style="background:#fff;border:1px solid #E0D8C9;border-radius:12px;padding:20px 22px">
-        <div style="font:600 11px 'IBM Plex Mono';color:#1E5B4F;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">📜 <span class="zh">机构资质</span><span class="en">Credentials</span></div>
-        <div style="font:400 12.5px/1.85 'IBM Plex Sans';color:#3A352C"><span class="zh">注册地:坦桑尼亚桑给巴尔 · 非营利教育基金会(NGO) · 注册证号:SAY-NGO-________ · 2021 年与桑给巴尔教育部签署合作备忘录。</span><span class="en">Registered in Zanzibar, Tanzania · Non-profit education foundation (NGO) · Reg. No.: SAY-NGO-________ · MoU with Zanzibar's Ministry of Education (2021).</span></div>
-        <!-- 图片位 4:执照扫描件 → images/license.jpg -->
-        <div class="imgslot" style="height:90px;border-radius:8px;margin-top:10px"><img src="images/license.jpg" alt="" onerror="this.style.display='none'"><div class="lab">执照扫描件<br>images/license.jpg</div></div>
-      </div>
-      <div style="background:#fff;border:1px solid #E0D8C9;border-radius:12px;padding:20px 22px">
-        <div style="font:600 11px 'IBM Plex Mono';color:#95412C;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">🎯 <span class="zh">使命与价值</span><span class="en">Mission & values</span></div>
-        <div style="font:400 12.5px/1.85 'IBM Plex Sans';color:#3A352C"><span class="zh">使命:让优质教育的边际成本趋近于零 · 路径:知识主权,社区自建工具 · 原则:透明、专款专用、平等合作 · 承诺:承诺过程质量,不出售奇迹。</span><span class="en">Mission: drive the marginal cost of quality education toward zero · Path: knowledge sovereignty, community-built tools · Principles: transparency, earmarked funds, equal partnership · Promise: quality of process, not miracles.</span></div>
-      </div>
-    </div>
-
-    <div style="background:#12261F;color:#F4EFE7;border-radius:14px;padding:26px 30px">
-      <div style="font-family:'Newsreader',serif;font-weight:500;font-style:italic;font-size:18px;line-height:1.55;color:#EDE6D8"><span class="zh">“我们不制造依赖,我们制造能力。当一位乡村教师能亲手做出属于自己课堂的 AI 工具,改变才真正开始,并且不再需要我们。”</span><span class="en">“We don't create dependence, we create capacity. When a rural teacher can build an AI tool for her own classroom, change truly begins — and no longer needs us.”</span></div>
-    </div>
-  </div>
-</div>
-
-<!-- ============================================================= -->
-<!-- 项目 PROGRAMS                                                  -->
-<!-- ============================================================= -->
-<div class="page" id="page-projects">
-  <div class="wrap" style="max-width:960px;padding:52px 30px 64px">
-    <div style="font:500 10.5px 'IBM Plex Mono';letter-spacing:3px;color:#95412C;text-transform:uppercase">Our Programs</div>
-    <div style="font-family:'Newsreader',serif;font-weight:600;font-size:36px;margin:8px 0 26px"><span class="zh">项目说明</span><span class="en">Our programs</span></div>
-    <div style="display:flex;flex-direction:column;gap:16px">
-      <div style="background:#fff;border:1px solid #E0D8C9;border-left:4px solid #1E5B4F;border-radius:12px;padding:22px 26px;display:grid;grid-template-columns:1fr 200px;gap:20px;align-items:center">
-        <div><div style="font:600 18px 'IBM Plex Sans'"><span class="zh">教师 AI 应用培训</span><span class="en">Teacher AI Training</span></div><div style="font:400 13px/1.7 'IBM Plex Sans';color:#5F594E;margin-top:8px"><span class="zh">面向中小学教师的系统性培训,帮助他们掌握用 AI 生成课件、设计课堂活动、构建本地化教学工具的能力。采用“边培训边收集数据”的研究型模式,成效以前后测与独立部署率衡量。已在桑给巴尔群岛各地(城区与贫困农村地区)落地多期。</span><span class="en">Systematic training for K-12 teachers to generate courseware, design activities and build localized tools with AI. A research-driven “train-while-collecting-data” model, measured by pre/post tests and independent-deployment rates. Delivered across the Zanzibar archipelago, in both urban and poor rural areas.</span></div></div>
-        <!-- 图片位 5 -->
-        <div class="imgslot" style="height:120px;border-radius:9px"><img src="images/project-training.jpg" alt="" onerror="this.style.display='none'"><div class="lab">培训现场<br>images/project-training.jpg</div></div>
-      </div>
-      <div style="background:#fff;border:1px solid #E0D8C9;border-left:4px solid #A8761A;border-radius:12px;padding:22px 26px;display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center">
-        <!-- 图片位 6 -->
-        <div class="imgslot" style="height:120px;border-radius:9px"><img src="images/project-lab.jpg" alt="" onerror="this.style.display='none'"><div class="lab">实验室<br>images/project-lab.jpg</div></div>
-        <div><div style="font:600 18px 'IBM Plex Sans'"><span class="zh">乡村 AI 教学实验室援建</span><span class="en">Rural AI Lab Building</span></div><div style="font:400 13px/1.7 'IBM Plex Sans';color:#5F594E;margin-top:8px"><span class="zh">在资源匮乏的乡村学校援建配备设备与网络的 AI 教学实验室,SAY 提供设备、课程与培训,合作学校提供场地、电力与师资投入,确保可持续运转而非一次性捐赠。</span><span class="en">Building equipped, connected AI teaching labs in under-resourced rural schools. SAY provides equipment, curriculum and training; partner schools provide venue, power and staff — sustainable, not one-off donation.</span></div></div>
-      </div>
-      <div style="background:#fff;border:1px solid #E0D8C9;border-left:4px solid #95412C;border-radius:12px;padding:22px 26px;display:grid;grid-template-columns:1fr 200px;gap:20px;align-items:center">
-        <div><div style="font:600 18px 'IBM Plex Sans'"><span class="zh">弱势儿童支持计划</span><span class="en">Vulnerable Children Support</span></div><div style="font:400 13px/1.7 'IBM Plex Sans';color:#5F594E;margin-top:8px"><span class="zh">十余年持续为孤儿与贫困儿童筹集并发放食品、医疗健康支持与学习用品。所有捐赠经 SAY 统一登记发放,确保透明与尊严。</span><span class="en">Over a decade of raising and distributing food, healthcare and school supplies for orphans and poor children. All donations logged and distributed by SAY for transparency and dignity.</span></div></div>
-        <!-- 图片位 7 -->
-        <div class="imgslot" style="height:120px;border-radius:9px"><img src="images/project-aid.jpg" alt="" onerror="this.style.display='none'"><div class="lab">助学现场<br>images/project-aid.jpg</div></div>
-      </div>
-      <div style="background:#fff;border:1px solid #E0D8C9;border-left:4px solid #2C4653;border-radius:12px;padding:22px 26px">
-        <div style="font:600 18px 'IBM Plex Sans'"><span class="zh">学术合作与研究</span><span class="en">Academic Collaboration & Research</span></div><div style="font:400 13px/1.7 'IBM Plex Sans';color:#5F594E;margin-top:8px"><span class="zh">与美国及中国高校学者合作,把一线田野经验转化为可发表、可复制的教育研究,推动全球南方教育技术的知识生产。接纳访问学者和研究人员参与共建。</span><span class="en">Working with scholars in the US and China to turn field experience into publishable, replicable research, advancing knowledge on Global-South edtech. Visiting scholars and researchers welcome.</span></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ============================================================= -->
-<!-- 创始人 FOUNDER                                                 -->
-<!-- ============================================================= -->
-<div class="page" id="page-founder">
-  <div class="wrap" style="max-width:860px;padding:52px 30px 64px">
-    <div style="font:500 10.5px 'IBM Plex Mono';letter-spacing:3px;color:#95412C;text-transform:uppercase">Founder</div>
-    <div style="font-family:'Newsreader',serif;font-weight:600;font-size:36px;margin:8px 0 4px">李鍌峄 <em class="nr" style="font-size:26px;color:#5F594E">Li Xianyi</em></div>
-    <div style="font:500 13px 'IBM Plex Sans';color:#1E5B4F;margin-bottom:26px"><span class="zh">SAY 基金会创始人兼主席 · 首席研究员 · 所有公益项目设计人</span><span class="en">Founder & Chair of SAY · Chief Researcher · Designer of all programs</span></div>
-    <div style="display:grid;grid-template-columns:1fr 1.7fr;gap:24px;align-items:start">
-      <!-- 图片位 8:创始人照片 → images/founder.jpg -->
-      <div class="imgslot" style="width:100%;aspect-ratio:3/4"><img src="images/founder.jpg" alt="" onerror="this.style.display='none'"><div class="lab">个人照片<br>images/founder.jpg</div></div>
-      <div>
-        <div style="font:400 13.5px/1.75 'IBM Plex Sans';color:#3A352C"><span class="zh">李鍌峄(Li Xianyi)2012 年作为中国高校公派教师初到非洲,在桑给巴尔国立大学任教中文,负责汉语言文化课程建设,同期业余免费支教,并资助学生食宿、学费、物资与留学奖学金。</span><span class="en">Li Xianyi first came to Africa in 2012 as a teacher dispatched by a Chinese university, teaching Chinese at the State University of Zanzibar and building its Chinese language & culture curriculum. Alongside, she volunteered and funded students' board, tuition, supplies and overseas scholarships.</span></div>
-        <div style="font:400 13.5px/1.75 'IBM Plex Sans';color:#3A352C;margin-top:12px"><span class="zh">她是 SAY 基金会创始人兼主席。基金会前身 Chiwahili Culture 创建于 2016 年,2021 年更名为 SAY 基金会。她始终坚持“授人以渔、更授人以造渔具”的理念,独立设计、执行并筹资运营各项公益项目。</span><span class="en">She is founder and chair of SAY Foundation, whose predecessor Chiwahili Culture began in 2016 and was renamed SAY in 2021. She holds to “teach fishing, and teach the making of nets,” independently designing, running and funding its programs.</span></div>
-        <div style="background:#F4EBD7;border:1px solid #E6D3AE;border-radius:10px;padding:14px 17px;margin-top:16px">
-          <div style="font:600 11px 'IBM Plex Mono';color:#8A5E12;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px"><span class="zh">核心理念</span><span class="en">Core belief</span></div>
-          <div style="font:italic 400 13.5px/1.6 'Newsreader',serif;color:#6E4E12"><span class="zh">“善良需要方法。可持续的公益,靠的不是无限付出,而是清晰的规则、可验证的证据和平等的合作。”</span><span class="en">“Kindness needs method. Sustainable philanthropy rests not on endless giving, but on clear rules, verifiable evidence and equal partnership.”</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ============================================================= -->
-<!-- 志愿者招募 VOLUNTEER                                           -->
-<!-- ============================================================= -->
-<div class="page" id="page-partners">
-  <div class="wrap" style="max-width:900px;padding:52px 30px 64px">
-    <div style="font:500 10.5px 'IBM Plex Mono';letter-spacing:3px;color:#95412C;text-transform:uppercase">Research Partners</div>
-    <div style="font-family:'Newsreader',serif;font-weight:600;font-size:36px;margin:8px 0 4px"><span class="zh">研究合作与田野基地</span><span class="en">A field site for research</span></div>
-    <div style="font:400 14.5px/1.7 'IBM Plex Sans';color:#5F594E;margin-bottom:26px"><span class="zh">SAY 基金会不再招募志愿者。我们现在的工作是研究和实践并行。我们欢迎研究者、共建人和合作者：如果你想研究资源匮乏学校的教师如何用 AI 创造自己的教学工具，并愿意把我们在桑给巴尔的站点作为田野基地，欢迎联系我们。</span><span class="en">SAY Foundation no longer recruits volunteers. Our work is now research and practice together. We welcome researchers, co-builders and collaborators who want to study how teachers in low-resource schools can create their own teaching tools with AI, and who would like to use our sites in Zanzibar as a field base.</span></div>
-    <div style="background:#fff;border:1px solid #E0D8C9;border-radius:14px;padding:22px 22px 14px;margin-bottom:16px"><div style="font:600 17px 'IBM Plex Sans';margin-bottom:10px"><span class="zh">这片田野能提供什么</span><span class="en">What the field offers</span></div><div style="font:400 13.5px/1.7 'IBM Plex Sans';color:#3A352C;margin-bottom:8px">· <span class="zh">两个站点：北区农村两所公立学校旁边的 AI 实验室，以及城郊的教师培训中心。</span><span class="en">Two sites: an AI Lab beside two public schools in rural North Unguja, and a teacher training centre near town.</span></div><div style="font:400 13.5px/1.7 'IBM Plex Sans';color:#3A352C;margin-bottom:8px">· <span class="zh">用 AI 制作自己的课程网页并用它上课的教师，以及可以连续跟踪几个学期的课堂。</span><span class="en">Teachers who make their own lesson pages with AI and teach with them, and classrooms that can be followed over terms.</span></div><div style="font:400 13.5px/1.7 'IBM Plex Sans';color:#3A352C;margin-bottom:8px">· <span class="zh">真实的条件：电和网络确实会断的学校，一个班 70 名学生。</span><span class="en">Real conditions: schools where power and internet do fail, and classes of 70 pupils.</span></div><div style="font:400 13.5px/1.7 'IBM Plex Sans';color:#3A352C;margin-bottom:8px">· <span class="zh">与桑给巴尔教育与职业培训部的合作备忘录，有效期到 2029 年。</span><span class="en">A cooperation agreement with Zanzibar's Ministry of Education and Vocational Training, in force until 2029.</span></div><div style="font:400 13.5px/1.7 'IBM Plex Sans';color:#3A352C;margin-bottom:8px">· <span class="zh">已有的合作：2025 年与三所美国大学的研究者合作的田野研究，发表于 Transactions in GIS（DOI 10.1111/tgis.70413）。</span><span class="en">Earlier work: a 2025 field study with researchers from three universities in the United States, published in Transactions in GIS (DOI 10.1111/tgis.70413).</span></div></div>
-    <div style="background:#fff;border:1px solid #E0D8C9;border-radius:14px;padding:22px 22px 14px;margin-bottom:16px"><div style="font:600 17px 'IBM Plex Sans';margin-bottom:10px"><span class="zh">我们对合作者的要求</span><span class="en">What we ask of partners</span></div><div style="font:400 13.5px/1.7 'IBM Plex Sans';color:#3A352C;margin-bottom:8px">· <span class="zh">研究问题要对教师有用，研究结果要回馈给教师和 SAY。</span><span class="en">A question that serves the teachers, and results shared back with them and with SAY.</span></div><div style="font:400 13.5px/1.7 'IBM Plex Sans';color:#3A352C;margin-bottom:8px">· <span class="zh">桑给巴尔政府的研究许可。在桑给巴尔做任何研究都需要，我们可以说明申请流程。</span><span class="en">A Zanzibar government research permit. All research in Zanzibar needs one; we can explain the process.</span></div><div style="font:400 13.5px/1.7 'IBM Plex Sans';color:#3A352C;margin-bottom:8px">· <span class="zh">校长和教师的同意。不参加研究的教师照样得到全部培训。</span><span class="en">Consent from head teachers and teachers. A teacher who declines the research still receives the full training.</span></div><div style="font:400 13.5px/1.7 'IBM Plex Sans';color:#3A352C;margin-bottom:8px">· <span class="zh">未经许可，不拍摄、不发布可识别的儿童影像。</span><span class="en">No identifiable images of children without permission.</span></div></div>
-    <div style="background:#fff;border:1px solid #E0D8C9;border-radius:14px;padding:22px 22px 14px;margin-bottom:16px"><div style="font:600 17px 'IBM Plex Sans';margin-bottom:10px"><span class="zh">实际安排</span><span class="en">Practical matters</span></div><div style="font:400 13.5px/1.7 'IBM Plex Sans';color:#3A352C;margin-bottom:8px">· <span class="zh">来访的研究者可以免费使用北区基地做研究，包括简单的宿舍。</span><span class="en">Visiting researchers may use the North base for their research free of charge, including a simple dormitory.</span></div><div style="font:400 13.5px/1.7 'IBM Plex Sans';color:#3A352C;margin-bottom:8px">· <span class="zh">交通、生活和旅游费用自理。</span><span class="en">Travel, living costs and tourism are at your own cost.</span></div></div>
-    <div style="background:#1C1A16;color:#F4EFE7;border-radius:14px;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
-      <div><div style="font:600 16px 'IBM Plex Sans'"><span class="zh">联系我们</span><span class="en">Write to us</span></div><div style="font:400 12.5px/1.65 'IBM Plex Sans';color:#CFC7B7;margin-top:6px"><span class="zh">请告诉我们你是谁、你的研究问题，以及希望什么时候来。</span><span class="en">Tell us who you are, your question, and when you would like to come.</span></div></div>
-      <a href="mailto:volunteer@say.ngo?subject=%5BResearch%5D" style="font:600 13px 'IBM Plex Sans';background:#8FBFAF;color:#12261F;padding:12px 22px;border-radius:9px">✉ volunteer@say.ngo</a>
-    </div>
-  </div>
-</div>
-
-<!-- ============================================================= -->
-<!-- 页脚 FOOTER                                                    -->
-<!-- ============================================================= -->
-<div style="background:#1C1A16;color:#CFC7B7;border-top:1px solid rgba(255,255,255,.08)">
-  <div class="wrap" style="padding:34px 30px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap">
-    <div>
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><div style="width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,#1E5B4F,#12261F);display:flex;align-items:center;justify-content:center;font-family:'Newsreader',serif;font-weight:600;font-size:15px;color:#fff">S</div><span style="font:600 14px 'IBM Plex Sans';color:#F4EFE7">SAY Foundation</span></div>
-      <div style="font:400 11.5px/1.7 'IBM Plex Sans';color:#9A9284"><span class="zh">注册地:坦桑尼亚桑给巴尔 · 非营利教育基金会 · 注册号 Z0000127382</span><span class="en">Registered in Zanzibar, Tanzania · Non-profit education foundation · Reg. no. Z0000127382</span><br>volunteer@say.ngo</div>
-    </div>
-    <div style="font:400 11.5px/1.9 'IBM Plex Sans'">
-      <div style="cursor:pointer" onclick="showPage('about')"><span class="zh">关于我们</span><span class="en">About</span></div>
-      <div style="cursor:pointer" onclick="showPage('projects')"><span class="zh">项目说明</span><span class="en">Programs</span></div>
-      <div style="cursor:pointer" onclick="showPage('founder')"><span class="zh">创始人</span><span class="en">Founder</span></div>
-      <div style="cursor:pointer" onclick="showPage('partners')"><span class="zh">研究合作</span><span class="en">Research partners</span></div>
-    </div>
-  </div>
-  <div style="border-top:1px solid rgba(255,255,255,.08);padding:16px 30px;text-align:center;font:400 10px 'IBM Plex Mono';color:#6E685C">© 2026 Li Xianyi and SAY Foundation · Knowledge Sovereignty for the Global South</div>
-</div>
-
+<div class="page" id="p-partners"><div class="wrap n">
+<h1><span class="en" lang="en">A field site for research</span><span class="zh" lang="zh">研究合作与田野基地</span></h1>
+<p class="lead"><span class="en" lang="en">Our work is research and practice together. We welcome researchers and co-builders who want to study how teachers in low-resource schools create their own teaching tools with AI, with our sites in Zanzibar as a field base.</span><span class="zh" lang="zh">我们的工作是研究和实践并行。如果你想研究资源匮乏学校的老师怎样用 AI 创造自己的教学工具，并愿意把我们在桑给巴尔的站点作为田野基地，欢迎联系我们。</span></p>
+<div class="box"><h3><span class="en" lang="en">What the field offers</span><span class="zh" lang="zh">这片田野能提供什么</span></h3><ul>
+<li><span class="en" lang="en">Two sites: an AI Lab beside two public schools in rural North Unguja, and a teacher training centre in town.</span><span class="zh" lang="zh">两个站点：北区农村两所公立学校旁边的 AI 实验室，以及城区的教师培训中心。</span></li>
+<li><span class="en" lang="en">Teachers who make their own lesson pages with AI and teach with them, and classrooms that can be followed over terms.</span><span class="zh" lang="zh">用 AI 制作自己的课程网页并用它上课的老师，以及可以连续跟踪几个学期的课堂。</span></li>
+<li><span class="en" lang="en">Real conditions: power and internet do fail, and a class can have 70 pupils.</span><span class="zh" lang="zh">真实的条件：电和网络确实会断，一个班可能有 70 名学生。</span></li>
+<li><span class="en" lang="en">A Memorandum of Understanding with Zanzibar's Ministry of Education and Vocational Training, in force until 2029.</span><span class="zh" lang="zh">与桑给巴尔教育与职业培训部的合作备忘录，有效期到 2029 年。</span></li>
+<li><span class="en" lang="en">Earlier work: a 2025 field study with universities in the United States, published in <a href="https://doi.org/10.1111/tgis.70413">Transactions in GIS</a>.</span><span class="zh" lang="zh">已有的合作：2025 年与美国几所大学合作的田野研究，发表于 <a href="https://doi.org/10.1111/tgis.70413">Transactions in GIS</a>。</span></li></ul></div>
+<div class="box"><h3><span class="en" lang="en">What we ask of partners</span><span class="zh" lang="zh">我们对合作者的要求</span></h3><ul>
+<li><span class="en" lang="en">A question that is useful to teachers, and results shared back with them and with SAY.</span><span class="zh" lang="zh">研究问题要对老师有用，研究结果要回馈给老师和 SAY。</span></li>
+<li><span class="en" lang="en">A Zanzibar government research permit. All research in Zanzibar needs one, and we can explain the process.</span><span class="zh" lang="zh">桑给巴尔政府的研究许可。在桑给巴尔做任何研究都需要，我们可以说明申请流程。</span></li>
+<li><span class="en" lang="en">Consent from head teachers and teachers. A teacher who says no to the research still receives the full training.</span><span class="zh" lang="zh">校长和老师的同意。不参加研究的老师照样得到全部培训。</span></li>
+<li><span class="en" lang="en">No identifiable pictures of children without permission.</span><span class="zh" lang="zh">未经许可，不拍摄、不发布可识别的儿童影像。</span></li></ul></div>
+<div class="box"><h3><span class="en" lang="en">Practical matters</span><span class="zh" lang="zh">实际安排</span></h3><ul>
+<li><span class="en" lang="en">Visiting researchers may use the North base for their research free of charge, including a simple dormitory.</span><span class="zh" lang="zh">来访的研究者可以免费使用北区基地做研究，包括简单的宿舍。</span></li>
+<li><span class="en" lang="en">Travel, living costs and tourism are at your own cost.</span><span class="zh" lang="zh">交通、生活和旅游费用自理。</span></li></ul></div>
+<div class="band" style="margin-top:28px"><div><h3><span class="en" lang="en">Write to us</span><span class="zh" lang="zh">联系我们</span></h3><p><span class="en" lang="en">Tell us who you are, your question, and when you would like to come.</span><span class="zh" lang="zh">请告诉我们你是谁、你的研究问题，以及希望什么时候来。</span></p></div><a class="btn dark" href="mailto:volunteer@say.ngo?subject=%5BResearch%5D">volunteer@say.ngo</a></div>
+</div></div>
+</main>
+<footer><div class="wrap">
+<div><img src="images/say-logo.png" alt="SAY Foundation"><p><b>SAY, Tunaweza!</b> <span class="en no" lang="en">We can!</span><span class="zh" lang="zh">我们能！</span><span class="sw" lang="sw"></span></p><p style="margin-top:10px"><span class="en" lang="en">Registered in Zanzibar, Tanzania · Reg. no. Z0000127382</span><span class="zh" lang="zh">注册地：坦桑尼亚桑给巴尔 · 注册号 Z0000127382</span><br>volunteer@say.ngo</p></div>
+<div><b><span class="en no" lang="en">For teachers</span><span class="zh" lang="zh">给老师</span><span class="sw" lang="sw">Kwa walimu</span></b><a href="classes/"><span class="en no" lang="en">Lessons</span><span class="zh" lang="zh">课程</span><span class="sw" lang="sw">Masomo</span></a><a href="courses/"><span class="en no" lang="en">Practice apps</span><span class="zh" lang="zh">练习 App</span><span class="sw" lang="sw">Programu za mazoezi</span></a><a href="python-for-teachers/"><span class="en" lang="en">Python for Teachers</span><span class="zh" lang="zh">教师 Python 工作坊</span></a></div>
+<div><b><span class="en no" lang="en">About SAY</span><span class="zh" lang="zh">了解 SAY</span><span class="sw" lang="sw">Kuhusu SAY</span></b><a href="#about"><span class="en" lang="en">Who we are</span><span class="zh" lang="zh">我们是谁</span></a><a href="story.html"><span class="en" lang="en">Our story</span><span class="zh" lang="zh">历程</span></a><a href="#work"><span class="en" lang="en">Research and essays</span><span class="zh" lang="zh">研究与文章</span></a><a href="#partners"><span class="en" lang="en">Research partners</span><span class="zh" lang="zh">研究合作</span></a></div>
+</div><div class="end">© 2026–2027 Li Xianyi and SAY Foundation</div></footer>
 <script>
-// ===== 页面切换 =====
-function showPage(id){
-  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('show'); });
-  var el = document.getElementById('page-'+id);
-  if(el) el.classList.add('show');
-  document.querySelectorAll('.nav-link').forEach(function(n){
-    n.classList.toggle('active', n.getAttribute('data-page')===id);
-  });
-  window.scrollTo(0,0);
+{
+const B=document.body;
+function setLang(l,save){B.classList.toggle('lang-zh',l==='zh');B.classList.toggle('lang-sw',l==='sw');document.documentElement.lang=l;for(const b of document.querySelectorAll('.langs button'))b.setAttribute('aria-pressed',b.dataset.l===l);if(save)try{localStorage.setItem('say_lang',l)}catch(e){}}
+let l=null;try{l=localStorage.getItem('say_lang')||localStorage.getItem('say_classes_lang')}catch(e){}
+const nl=(navigator.language||'').toLowerCase();
+setLang(/^(sw|en|zh)$/.test(l)?l:nl.startsWith('zh')?'zh':nl.startsWith('sw')?'sw':'en',true);
+for(const b of document.querySelectorAll('.langs button'))b.onclick=()=>setLang(b.dataset.l,true);
+const P=['home','about','programs','founder','partners'],ABOUT=['about','programs','founder','partners'];
+function route(){
+  const h=location.hash.slice(1),id=P.includes(h)?h:'home';
+  for(const p of P)document.getElementById('p-'+p).classList.toggle('show',p===id);
+  const on=ABOUT.includes(id)?'about':h==='work'?'research':'home';
+  for(const a of document.querySelectorAll('nav a'))a.classList.toggle('on',a.dataset.n===on);
+  const e=(h==='work'||h==='lessons')&&document.getElementById(h);
+  if(e)e.scrollIntoView();else scrollTo(0,0);
 }
-// ===== 中英文切换 =====
-function toggleLang(){
-  document.body.classList.toggle('lang-en');
-  var en = document.body.classList.contains('lang-en');
-  document.documentElement.lang = en ? 'en' : 'zh';
-  try{ localStorage.setItem('say_lang', en ? 'en' : 'zh'); }catch(e){}
+addEventListener('hashchange',route);route();
 }
-// 记住上次选择的语言
-try{ if(localStorage.getItem('say_lang')==='en'){ document.body.classList.add('lang-en'); document.documentElement.lang='en'; } }catch(e){}
 </script>
-
 </body>
 </html>
