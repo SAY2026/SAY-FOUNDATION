@@ -1,3 +1,15 @@
+// (c) 2026 Li Xianyi & SAY Foundation. All rights reserved.
+/*SAY-ONLINE-1*/(function(){var h=location.hostname;
+if(!(/^https?:$/.test(location.protocol)&&/^(say2026\.github\.io|(www\.)?say\.ngo)$/.test(h))){
+document.body.innerHTML='<p style="font:600 18px/1.7 system-ui,sans-serif;margin:12vh auto;max-width:640px;padding:28px;border-radius:14px;color:#fff;background:#10312b">Nakala hii hufunguka kwenye say.ngo pekee, ikiwa na mtandao.<br>This copy opens only on say.ngo, with internet.<br>\u8fd9\u4efd\u8bfe\u53ea\u80fd\u8054\u7f51\u5728 say.ngo \u4e0a\u6253\u5f00\u3002<br><small>\u00a9 2026 Li Xianyi &amp; SAY Foundation \u00b7 Haki zote zimehifadhiwa \u00b7 All rights reserved</small></p>';
+throw new Error('SAY: online copy');}
+var no=function(e){var t=e.target;if(t&&t.closest&&t.closest('input,textarea,[contenteditable]'))return;e.preventDefault();};
+document.addEventListener('contextmenu',no);document.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.matches&&t.matches('img,video,a,svg'))e.preventDefault();});
+document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&!e.altKey&&/^[sS]$/.test(e.key))e.preventDefault();});
+document.querySelectorAll('video').forEach(function(v){v.setAttribute('controlslist','nodownload noremoteplayback');v.disablePictureInPicture=true;v.disableRemotePlayback=true;});
+var c=document.createElement('style');c.textContent='img,video{-webkit-touch-callout:none;-webkit-user-drag:none}';document.head.appendChild(c);
+var s=document.createElement('script');s.src='../../online.js';s.async=true;document.head.appendChild(s);
+})();
 // (c) 2026 Li Xianyi & SAY Foundation. All rights reserved. One copy for all lessons of the folder.
 const SAY_ENV = (() => {
   const mem = {}, key = s => s.toLowerCase().replace(/[^a-z]+/g, '_').replace(/^_|_$/g, ''); let au = null; const w = { CLIPS: window.LESSON.clips };
@@ -720,3 +732,6 @@ btn(); show(); requestAnimationFrame(loop);
 { const d = $('#film'); if (d) { const b = atob(d.textContent.trim()), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); d.textContent = ''; v.src = URL.createObjectURL(new Blob([a], { type: 'video/mp4' })); } }
 
 })(...SAY_ENV);
+/*SAY-MARK-2*/(function(){var L=document.querySelector('#L')||document.body,c=document.querySelector('#cov'),h='<b>© SAY Foundation.</b> <span lang="sw">Bure kwa walimu. Haiuzwi. Hairuhusiwi kutumika kibiashara.</span> <span lang="en">Free for teachers. Not for sale. No commercial use.</span> <span lang="zh">教师免费使用 · 不得出售 · 不得用于商业用途</span>',s=document.createElement('style');
+s.textContent='.saymk{flex:none;text-align:center;font-size:.8rem;line-height:1.35;color:#ffe9a8;padding:1px 14px 6px}.saymk.c,.fs .saymk{display:none}@media (min-width:900px){html:not(.fs) #scr{width:min(100%,calc((100vh - 262px)*1.7778))}}@media (max-width:899px) and (orientation:landscape) and (max-height:500px){.saymk{display:none}.saymk.c{display:block;position:absolute;left:0;right:0;bottom:0;z-index:5;background:rgba(16,49,43,.9);padding:3px 10px}}@media print{.saymk{display:block!important;color:#000}}';
+document.head.appendChild(s);function a(p,k){var d=document.createElement('div');d.className=k;d.innerHTML=h;p.appendChild(d);}a(L,'saymk');if(c)a(c,'saymk c');})();
