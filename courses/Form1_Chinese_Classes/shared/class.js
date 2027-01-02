@@ -10,6 +10,7 @@ document.querySelectorAll('video').forEach(function(v){v.setAttribute('controlsl
 var c=document.createElement('style');c.textContent='img,video{-webkit-touch-callout:none;-webkit-user-drag:none}';document.head.appendChild(c);
 var s=document.createElement('script');s.src='../../online.js';s.async=true;document.head.appendChild(s);
 })();
+(function(){var v=document.querySelector('video[data-f]');if(v)v.src=decodeURIComponent(atob(v.getAttribute('data-f').split('').reverse().join('')));})();/*SAY-FILM-1*/
 // (c) 2026 Li Xianyi & SAY Foundation. All rights reserved. One copy for all lessons of the folder.
 /*! Hanzi Writer v3.7.3 | https://chanind.github.io/hanzi-writer | MIT licence. Stroke data: Make Me a Hanzi, Arphic Public License */
 /**

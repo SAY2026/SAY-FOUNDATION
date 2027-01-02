@@ -10,6 +10,7 @@ document.querySelectorAll('video').forEach(function(v){v.setAttribute('controlsl
 var c=document.createElement('style');c.textContent='img,video{-webkit-touch-callout:none;-webkit-user-drag:none}';document.head.appendChild(c);
 var s=document.createElement('script');s.src='../../online.js';s.async=true;document.head.appendChild(s);
 })();
+(function(){var v=document.querySelector('video[data-f]');if(v)v.src=decodeURIComponent(atob(v.getAttribute('data-f').split('').reverse().join('')));})();/*SAY-FILM-1*/
 // (c) 2026 Li Xianyi & SAY Foundation. All rights reserved. One copy for all lessons of the folder.
 const SAY_ENV = (() => {
   const mem = {}, key = s => s.toLowerCase().replace(/[^a-z]+/g, '_').replace(/^_|_$/g, ''); let au = null; const w = { CLIPS: window.LESSON.clips };
